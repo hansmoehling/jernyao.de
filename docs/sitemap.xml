@@ -50,6 +50,48 @@
   </url>
   <url>
     <loc>https://jernyao.de/katalog/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jernyao.de/katalog/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://jernyao.de/it/katalog/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://jernyao.de/sl/katalog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jernyao.de/en/katalog/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jernyao.de/zh/katalog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jernyao.de/en/katalog/" />
+  </url>
+  <url>
+    <loc>https://jernyao.de/it/katalog/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jernyao.de/katalog/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://jernyao.de/it/katalog/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://jernyao.de/sl/katalog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jernyao.de/en/katalog/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jernyao.de/zh/katalog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jernyao.de/en/katalog/" />
+  </url>
+  <url>
+    <loc>https://jernyao.de/sl/katalog/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jernyao.de/katalog/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://jernyao.de/it/katalog/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://jernyao.de/sl/katalog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jernyao.de/en/katalog/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jernyao.de/zh/katalog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jernyao.de/en/katalog/" />
+  </url>
+  <url>
+    <loc>https://jernyao.de/en/katalog/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jernyao.de/katalog/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://jernyao.de/it/katalog/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://jernyao.de/sl/katalog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jernyao.de/en/katalog/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jernyao.de/zh/katalog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jernyao.de/en/katalog/" />
+  </url>
+  <url>
+    <loc>https://jernyao.de/zh/katalog/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jernyao.de/katalog/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://jernyao.de/it/katalog/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://jernyao.de/sl/katalog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jernyao.de/en/katalog/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jernyao.de/zh/katalog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jernyao.de/en/katalog/" />
   </url>
   <url>
     <loc>https://jernyao.de/downloads/jern-yao-spezifikationen-2023-04-de.pdf</loc>

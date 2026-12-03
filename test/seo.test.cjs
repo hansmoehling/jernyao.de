@@ -52,8 +52,9 @@ test('public configurator is indexable and embedded enquiry stays excluded', () 
 test('sitemap lists existing public pages and catalogues without embedded duplicates', () => {
   const sitemap=read('sitemap.xml');
   const locations=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(locations.length,10);assert.equal(new Set(locations).size,10);
-  assert(locations.includes('https://jernyao.de/katalog/'));
+  assert.equal(locations.length,14);assert.equal(new Set(locations).size,14);
+  for(const directory of ['', 'it/', 'sl/', 'en/', 'zh/'])
+    assert(locations.includes('https://jernyao.de/'+directory+'katalog/'));
   for(const location of locations){const relative=location.replace('https://jernyao.de/','');assert(fs.existsSync(path.join(root,relative.endsWith('/')||!relative?relative+'index.html':relative)),location);}
   assert(!locations.some(url=>url.includes('auslegung')));
   assert(read('robots.txt').includes('Sitemap: https://jernyao.de/sitemap.xml'));
