@@ -1,0 +1,25 @@
+/* Catalogue and the quiet machine silhouette belong to the programme section. */
+#programm { position: relative; isolation: isolate; overflow: hidden; }
+#programm > .wrap { position: relative; z-index: 1; }
+.catalogue-downloads { display: flex; flex-wrap: wrap; gap: .35em 1.4em; }
+.catalogue-downloads a { text-underline-offset: 3px; }
+.catalogue-downloads .catalogue-original { color: var(--mid); }
+@media (min-width: 900px) {
+  #programm::before {
+    content: ""; position: absolute; z-index: 0; pointer-events: none;
+    inset: 12px 0 0 20%;
+    background: url('/assets/jbp-41b6s.jpg') no-repeat center right / contain;
+    opacity: .20; mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+    mask-image: linear-gradient(90deg, transparent, #000 45%);
+  }
+  :root[data-theme="dark"] #programm::before {
+    filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .14;
+  }
+}
+@media (min-width: 900px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #programm::before {
+    filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .14;
+  }
+}
+@media print { #programm::before { display: none; } }
