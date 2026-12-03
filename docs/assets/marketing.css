@@ -1,21 +1,2 @@
-/* Local photographs; external factory films load only after a link is opened. */
-.fig-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 28px;
-  margin-top: 36px;
-  padding-top: 28px;
-  border-top: 1px solid var(--hair);
-}
-.fig-strip figure { margin: 0; min-width: 0; }
-.fig-strip img {
-  width: 100%; height: auto; aspect-ratio: 16 / 10;
-  object-fit: cover; display: block;
-  border: 1px solid var(--hair);
-}
-.fig-strip img.contain-white {
-  object-fit: contain; background: #fff; padding: 6px;
-}
-.factory-films { margin-top: 18px; }
-.factory-films a { text-underline-offset: 3px; }
+/* Quiet reference note in the company history section. */
 .factory-reference { max-width: 72ch; font-size: 15px; margin-top: 18px; }
