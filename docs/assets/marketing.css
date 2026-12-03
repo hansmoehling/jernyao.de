@@ -1,2 +1,29 @@
 /* Quiet reference note in the company history section. */
 .factory-reference { max-width: 72ch; font-size: 15px; margin-top: 18px; }
+
+/* A single, quiet film invitation; the external player loads only after a click. */
+.factory-film {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px 36px;
+  margin-top: 32px; padding-top: 26px;
+  border-top: 1px solid var(--hair);
+}
+.factory-film__copy { flex: 1 1 340px; min-width: 0; }
+.factory-film__copy h3 { margin-bottom: 8px; }
+.factory-film__copy p { margin: 0; max-width: 56ch; font-size: 14.5px; }
+.factory-film__action { flex: 0 1 280px; min-width: 0; }
+.factory-film__link {
+  display: inline-flex; align-items: center; gap: 12px;
+  max-width: 100%; padding: 10px 15px;
+  border: 1px solid var(--navy); border-radius: 4px;
+  font-size: 14px; font-weight: 500; line-height: 1.4;
+  color: var(--navy); text-decoration: none;
+}
+.factory-film__link svg { width: 12px; height: 14px; flex: none; }
+.factory-film__link:hover { background: var(--band); text-decoration: none; }
+.factory-film__link:focus-visible { outline: 2px solid var(--navy-soft); outline-offset: 3px; }
+.factory-film__action .note { margin: 8px 0 0; line-height: 1.5; }
+@media (max-width: 700px) {
+  .factory-film { gap: 16px; }
+  .factory-film__copy, .factory-film__action { flex-basis: 100%; }
+}
