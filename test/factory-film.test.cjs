@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const {createHash} = require('node:crypto');
 
 const editions = [
   {directory:'', id:'1RtE0uUmchzWKHK3lwAHC_CKC16ZPF6BO', label:'Deutsch', duration:'5:08 Min.'},
@@ -12,6 +13,23 @@ const editions = [
 ];
 const read = edition => fs.readFileSync(path.join(__dirname, '../docs', edition.directory, 'index.html'), 'utf8');
 const film = text => text.match(/<aside\b[^>]*class="factory-film"[^>]*>.*?<\/aside>/s)?.[0];
+
+test('homepage styles change their cache key whenever the stylesheet changes', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../docs/assets/marketing.css'), 'utf8').replace(/\r\n/g, '\n');
+  const version = createHash('sha256').update(css).digest('hex').slice(0, 12);
+  for (const edition of editions) {
+    assert(read(edition).includes(`href="/assets/marketing.css?v=${version}"`),
+      `${edition.label}: returning visitors must receive the current film styles`);
+  }
+});
+
+test('play icons remain bounded when the external stylesheet is unavailable', () => {
+  for (const edition of editions) {
+    const icon = film(read(edition))?.match(/<svg\b[^>]*>/)?.[0];
+    assert(icon?.includes('width="12"') && icon.includes('height="14"'),
+      `${edition.label}: the SVG needs intrinsic dimensions independent of CSS`);
+  }
+});
 
 for (const edition of editions) {
   test(`${edition.label} homepage offers its own film in the technology section`, () => {
