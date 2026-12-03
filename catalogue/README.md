@@ -8,7 +8,7 @@ Die strukturierte Abschrift enthält alle **28 Tabellen, 357 Modelle und 5.835 D
 
 ## Erstellen
 
-Python mit `reportlab` und `pdfplumber` installieren. Der Satz verwendet die lokal vorhandenen Schriften Calibri und Georgia. Standardmäßig wird `C:/Windows/Fonts` gelesen; mit `JY_CATALOGUE_FONT_DIR` kann ein anderer lizenzierter Schriftordner angegeben werden. Die Schriftdateien sind nicht Bestandteil dieses Repositorys.
+Python mit `reportlab` und `pdfplumber` installieren. Der Satz verwendet die lokal vorhandenen Schriften Calibri und Georgia sowie Microsoft YaHei (`msyh.ttc`) für die chinesische Sprachangabe im Kolophon. Standardmäßig wird `C:/Windows/Fonts` gelesen; mit `JY_CATALOGUE_FONT_DIR` kann ein anderer lizenzierter Schriftordner angegeben werden. Die Schriftdateien sind nicht Bestandteil dieses Repositorys.
 
 ```text
 python catalogue/build.py

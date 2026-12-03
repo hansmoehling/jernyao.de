@@ -1,5 +1,5 @@
 /* Local catalogue downloads; the machine photo belongs in the page introduction. */
-.hero-img img { height: auto; opacity: .5; mask-image: none; -webkit-mask-image: none; }
+.hero-img img { height: auto; opacity: 1; mask-image: none; -webkit-mask-image: none; }
 .catalogue-downloads { display: flex; flex-wrap: wrap; gap: .35em 1.4em; }
 .catalogue-downloads a { text-underline-offset: 3px; }
 .catalogue-downloads .catalogue-original { color: var(--mid); }

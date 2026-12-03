@@ -16,6 +16,7 @@ OUT = ROOT / 'docs/downloads'
 OUT.mkdir(exist_ok=True)
 for name, filename in [('Body','calibri.ttf'), ('Bold','calibrib.ttf'), ('Serif','georgia.ttf'), ('SerifBold','georgiab.ttf')]:
     pdfmetrics.registerFont(TTFont(name, str(Path(os.environ.get('JY_CATALOGUE_FONT_DIR','C:/Windows/Fonts')) / filename)))
+pdfmetrics.registerFont(TTFont('CJK', str(Path(os.environ.get('JY_CATALOGUE_FONT_DIR','C:/Windows/Fonts')) / 'msyh.ttc'), subfontIndex=0))
 pdfmetrics.registerFontFamily('Body',normal='Body',bold='Bold',italic='Body',boldItalic='Bold')
 W,H = landscape(A4)
 M=34
@@ -262,18 +263,41 @@ def endpage(c,lang,page,facts):
     text(c,d['imprint'],M,H-80,'Serif',25,NAVY)
     y=H-120
     y-=para(c,d['retypeset'],M,y,640,12,leading=17)+28
-    text(c,'Jern Yao Enterprises Co., Ltd.',M,y,'Bold',13,NAVY); y-=23
-    para(c,'Machine Specifications · 2023.04 V001\n'+('EN / Chinesisch · Fundstelle: OSY Ltd., Japan' if lang=='de' else 'EN / Cinese · Fonte del documento: OSY Ltd., Giappone'),M,y,620,11,leading=16)
-    y-=64
+    source_label=('Quelle: Werkskatalog Jern Yao Enterprises Co., Ltd.' if lang=='de'
+                  else 'Fonte: catalogo del costruttore Jern Yao Enterprises Co., Ltd.')
+    text(c,source_label,M,y,'Bold',11,NAVY); y-=20
+    edition=('Ausgabe ' if lang=='de' else 'Edizione ')+'2023.04 V001 (EN / '
+    text(c,edition,M,y,size=11)
+    language_x=M+pdfmetrics.stringWidth(edition,'Body',11)
+    text(c,'中文',language_x,y,'CJK',11)
+    text(c,')',language_x+pdfmetrics.stringWidth('中文','CJK',11),y,size=11)
+    y-=30
     label='Originalkatalog auf jernyao.de' if lang=='de' else 'Catalogo originale su jernyao.de'
     text(c,label,M,y,'Bold',11,NAVY)
     c.linkURL('https://jernyao.de/downloads/jern-yao-specifications-2023-04-en-zh.pdf',(M,y-3,M+300,y+13),relative=0)
-    y-=35
-    text(c,'jernyao.de',M,y,'Serif',23,NAVY)
-    c.linkURL('https://jernyao.de',(M,y-5,M+170,y+25),relative=0)
+
+    # Primary contact stays with an internally forwarded copy of either edition.
+    card_top=y-22; card_bottom=card_top-130; contact_x=M+18
+    c.setFillColor(PALE); c.rect(M,card_bottom,W-2*M,130,fill=1,stroke=0)
+    c.setFillColor(ORANGE); c.rect(M,card_bottom,3,130,fill=1,stroke=0)
+    contact_heading=('Exklusivvertretung Deutschland · Österreich · Schweiz' if lang=='de'
+                     else 'Rappresentanza esclusiva per Germania · Austria · Svizzera')
+    text(c,contact_heading,contact_x,card_top-22,'Bold',12,NAVY)
+    text(c,'Hans Möhling',contact_x,card_top-51,'Serif',21,NAVY)
+    contact_y=card_top-78
+    email='info@jernyao.de'; separator='  ·  '; telephone='+49 171 10 700 10'
+    text(c,email+separator+telephone,contact_x,contact_y,size=13)
+    email_width=pdfmetrics.stringWidth(email,'Body',13)
+    phone_x=contact_x+pdfmetrics.stringWidth(email+separator,'Body',13)
+    c.linkURL('mailto:'+email,(contact_x,contact_y-3,contact_x+email_width,contact_y+13),relative=0)
+    c.linkURL('tel:+491711070010',(phone_x,contact_y-3,phone_x+pdfmetrics.stringWidth(telephone,'Body',13),contact_y+13),relative=0)
+    web_y=card_top-101
+    text(c,'https://jernyao.de',contact_x,web_y,'Bold',11,NAVY)
+    c.linkURL('https://jernyao.de',(contact_x,web_y-3,contact_x+pdfmetrics.stringWidth('https://jernyao.de','Bold',11),web_y+12),relative=0)
+
     # Manufacturer contact facts retained in the language-independent form of the source.
     if facts:
-        y-=43
+        y=card_bottom-24
         text(c,'Herstellerkontakte im Originalkatalog 2023' if lang=='de' else 'Contatti del costruttore nel catalogo originale 2023',M,y,'Bold',11,NAVY)
         y-=22
         for i,company in enumerate(facts.get('companies',[])):
