@@ -176,7 +176,15 @@
   @media (prefers-color-scheme: dark){ .knopf{ color:#10141f; } }
   .knopf.zwei{ background:transparent; color:var(--navy); }
   .knopf:disabled{ opacity:.45; cursor:not-allowed; }
-  section.anfrage{ border-top:1px solid var(--hair); padding-block:36px 48px; }
+  section.anfrage{ border-top:1px solid var(--hair); padding-block:24px 32px; }
+  .anfrage > details{ margin:0; }
+  .anfrage > details > summary{ display:flex; align-items:center; gap:14px; width:fit-content; max-width:100%; list-style:none; border:1px solid var(--hair); border-radius:6px; padding:10px 14px; font:inherit; font-size:14px; color:var(--navy); }
+  .anfrage > details > summary::-webkit-details-marker{ display:none; }
+  .anfrage > details > summary::after{ content:"+"; font-size:18px; line-height:1; }
+  .anfrage > details[open] > summary::after{ content:"−"; }
+  .anfrage > details > summary:hover{ border-color:var(--navy); }
+  .anfrage > details > summary:focus-visible{ outline:2px solid var(--navy); outline-offset:3px; }
+  .inquiry-body{ padding-top:18px; }
   .anfrage .felder{ max-width:720px; }
   footer{ border-top:1px solid var(--hair); padding-block:22px 40px; font-size:12.5px; color:var(--mid); }
   footer details{ margin-top:8px; } footer p{ max-width:80ch; }
@@ -438,8 +446,10 @@
 
   <details id="kvp-container" hidden><summary>Erfahrungen und Rückmeldung</summary><div id="kvp-panel"></div></details>
   <section class="anfrage" id="anfrage">
+    <details id="machine-inquiry">
+      <summary>Maschinenangebot anfragen</summary>
+      <div class="inquiry-body">
     <p id="selected-machine" class="klein" role="status" aria-live="polite" hidden></p>
-    <h2>Maschinenangebot anfragen</h2>
     <p class="lede" style="margin-top:10px">Diese Anfrage sendet Ihre Angaben, das vorhandene Ergebnis und eine ausgewählte Originalzeichnung an Hans Möhling. Sie startet keine KI-Analyse.</p>
     <form id="a" autocomplete="on">
       <div class="felder">
@@ -456,6 +466,8 @@
       </div>
       <p class="klein" id="sendehinweis" role="status" aria-live="polite">Die Anfrage wird erst nach Ihrem Klick versandt.</p>
     </form>
+      </div>
+    </details>
   </section>
 </main>
 
@@ -4289,6 +4301,11 @@ return {create,payloadFor,applyResponse};
   }
   const maschinenFunde=wahl=>wahl?.ranking?wahl.ranking.candidates:wahl?[...wahl.passend.slice(0,3),...wahl.bedingt.slice(0,wahl.passend.length?2:4),...wahl.fast.slice(0,4)]:[];
   const angefragteMaschine=()=>maschinenFunde(letzte?.wahl).find(result=>result.o.m===angefragtesModell);
+  function anfrageOeffnen(focusEmail=true) {
+    $('machine-inquiry').open=true;
+    if(focusEmail)a.elements.email.focus({preventScroll:true});
+    $('anfrage').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  }
   function anfrageAuswahlZeigen() {
     const node=$('selected-machine');
     const model=formteilmodus()?(drawingActive()?drawingSelectedModel:geometrySelectedModel):angefragtesModell;
@@ -4656,6 +4673,9 @@ return {create,payloadFor,applyResponse};
   f.elements.standardNorm?.addEventListener('change',()=>{normAnwenden();rechnen();});
   $('flange-nut-route')?.addEventListener('click',()=>{f.elements.typ.value='formteil';selectPartsMode('geometry');$('geometry-wizard').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
   f.elements.nutNorm?.addEventListener('change',()=>{if(window.JYStandardFamilies?.get(f.elements.nutNorm.value)?.route==='formteil'){f.elements.nutNorm.value='';f.elements.typ.value='formteil';selectPartsMode('geometry');$('geometry-wizard').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}});
+  document.querySelectorAll('a[href="#anfrage"]').forEach(link=>link.addEventListener('click',()=>{$('machine-inquiry').open=true;}));
+  window.addEventListener('hashchange',()=>{if(location.hash==='#anfrage')anfrageOeffnen(false);});
+  if(location.hash==='#anfrage')anfrageOeffnen(false);
   $('karten').addEventListener('click', event => {
     const requestButton=event.target.closest('button[data-request-model]');
     if(requestButton){
@@ -4663,8 +4683,7 @@ return {create,payloadFor,applyResponse};
       rechnen();
       if(!maschinenFunde(letzte?.wahl).some(result=>result.o.m===model))return;
       angefragtesModell=model;anfrageAuswahlZeigen();
-      a.elements.email.focus({preventScroll:true});
-      $('anfrage').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+      anfrageOeffnen();
       return;
     }
     const button = event.target.closest('button[data-open-check]');
@@ -4716,8 +4735,8 @@ return {create,payloadFor,applyResponse};
       status.textContent='';$('geometry-panel').scrollIntoView({block:'start',behavior:'smooth'});
     }catch(error){status.textContent=tr(error.message);}
   });
-  if(window.JYDrawingPreview)drawingPreview=window.JYDrawingPreview.create({button:$('parts-drawing-analyse'),progress:$('parts-drawing-progress'),status:$('parts-drawing-status'),result:$('parts-drawing-result'),showWhenEmpty:true,getFile:()=>drawingActive()?partsFile:null,getNote:drawingNote,getMaterialChoice:drawingMaterialChoice,canChooseMachine:model=>MASCHINEN.some(machine=>machine.m===model),onInvalidate(){drawingResult=null;drawingSelectedModel=null;anfrageAuswahlZeigen();drawingGallery();},onResult(data){drawingResult=data;drawingGallery();knoepfe();},onChooseMachine(model){if(!drawingMachines().some(machine=>machine.model===model))return;drawingSelectedModel=model;anfrageAuswahlZeigen();a.elements.email.focus({preventScroll:true});$('anfrage').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}});
-  if(window.JYDrawingPreview?.apiBase&&geometryWizard)geometryPreview=window.JYDrawingPreview.create({button:$('geometry-analyse'),progress:$('geometry-progress'),status:$('geometry-status'),result:$('geometry-result'),getGeometry:geometryInput,getNote:geometryNote,canChooseMachine:model=>MASCHINEN.some(machine=>machine.m===model),onInvalidate(){geometryResult=null;geometrySelectedModel=null;anfrageAuswahlZeigen();},onResult(data){geometryResult=data;knoepfe();},onChooseMachine(model){if(!geometryMachines().some(machine=>machine.model===model))return;geometrySelectedModel=model;anfrageAuswahlZeigen();a.elements.email.focus({preventScroll:true});$('anfrage').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}});
+  if(window.JYDrawingPreview)drawingPreview=window.JYDrawingPreview.create({button:$('parts-drawing-analyse'),progress:$('parts-drawing-progress'),status:$('parts-drawing-status'),result:$('parts-drawing-result'),showWhenEmpty:true,getFile:()=>drawingActive()?partsFile:null,getNote:drawingNote,getMaterialChoice:drawingMaterialChoice,canChooseMachine:model=>MASCHINEN.some(machine=>machine.m===model),onInvalidate(){drawingResult=null;drawingSelectedModel=null;anfrageAuswahlZeigen();drawingGallery();},onResult(data){drawingResult=data;drawingGallery();knoepfe();},onChooseMachine(model){if(!drawingMachines().some(machine=>machine.model===model))return;drawingSelectedModel=model;anfrageAuswahlZeigen();anfrageOeffnen();}});
+  if(window.JYDrawingPreview?.apiBase&&geometryWizard)geometryPreview=window.JYDrawingPreview.create({button:$('geometry-analyse'),progress:$('geometry-progress'),status:$('geometry-status'),result:$('geometry-result'),getGeometry:geometryInput,getNote:geometryNote,canChooseMachine:model=>MASCHINEN.some(machine=>machine.m===model),onInvalidate(){geometryResult=null;geometrySelectedModel=null;anfrageAuswahlZeigen();},onResult(data){geometryResult=data;knoepfe();},onChooseMachine(model){if(!geometryMachines().some(machine=>machine.model===model))return;geometrySelectedModel=model;anfrageAuswahlZeigen();anfrageOeffnen();}});
   $('geometry-note').addEventListener('input',()=>{geometryPreview?.update();knoepfe();});
   $('parts-file').addEventListener('change',()=>setDrawingFile($('parts-file').files?.[0]||null));
   const partsDrop=$('parts-drop-zone');
