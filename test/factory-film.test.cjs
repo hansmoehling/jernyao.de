@@ -3,64 +3,68 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
+const vm = require('node:vm');
 
 const editions = [
-  {directory:'', id:'1RtE0uUmchzWKHK3lwAHC_CKC16ZPF6BO', label:'Deutsch', duration:'5:08 Min.'},
-  {directory:'it/', id:'1BNUNc20JizBZaWdUsXu1yYLbPFC_bexC', label:'Italiano', duration:'5:08 min'},
-  {directory:'sl/', id:'1d2ctG4B7rPG_hxA3Xx1ONUE8dYVYXP52', label:'Slovenščina', duration:'5:08 min'},
-  {directory:'en/', id:'1EkCwXSt7tBvObRVH5O7ZKD42sbGYlae0', label:'English', duration:'5:08 min'},
-  {directory:'zh/', id:'1wm6wA7wEszgzzkPWtV7bnldjqMDshIP5', label:'繁體中文', duration:'5 分 08 秒'},
+  {directory:'', code:'de', label:'Deutsch', duration:'5:08 Min.', start:'Film starten'},
+  {directory:'it/', code:'it', label:'Italiano', duration:'5:08 min', start:'Avvia il film'},
+  {directory:'sl/', code:'sl', label:'Slovenščina', duration:'5:08 min', start:'Predvajaj film'},
+  {directory:'en/', code:'en', label:'English', duration:'5:08 min', start:'Play film'},
+  {directory:'zh/', code:'zh', label:'繁體中文', duration:'5 分 08 秒', start:'播放影片'},
 ];
 const read = edition => fs.readFileSync(path.join(__dirname, '../docs', edition.directory, 'index.html'), 'utf8');
 const film = text => text.match(/<aside\b[^>]*class="factory-film"[^>]*>.*?<\/aside>/s)?.[0];
 
-test('homepage styles change their cache key whenever the stylesheet changes', () => {
-  const css = fs.readFileSync(path.join(__dirname, '../docs/assets/marketing.css'), 'utf8').replace(/\r\n/g, '\n');
-  const version = createHash('sha256').update(css).digest('hex').slice(0, 12);
-  for (const edition of editions) {
-    assert(read(edition).includes(`href="/assets/marketing.css?v=${version}"`),
-      `${edition.label}: returning visitors must receive the current film styles`);
-  }
-});
-
-test('play icons remain bounded when the external stylesheet is unavailable', () => {
-  for (const edition of editions) {
-    const icon = film(read(edition))?.match(/<svg\b[^>]*>/)?.[0];
-    assert(icon?.includes('width="12"') && icon.includes('height="14"'),
-      `${edition.label}: the SVG needs intrinsic dimensions independent of CSS`);
+test('homepage film styles and activation script use content-based cache keys', () => {
+  for (const asset of ['marketing.css','factory-film.js']) {
+    const content=fs.readFileSync(path.join(__dirname, '../docs/assets',asset),'utf8').replace(/\r\n/g,'\n');
+    const version=createHash('sha256').update(content).digest('hex').slice(0,12);
+    for (const edition of editions) assert(read(edition).includes(`/assets/${asset}?v=${version}"`),
+      `${edition.label}: returning visitors must receive the current ${asset}`);
   }
 });
 
 for (const edition of editions) {
-  test(`${edition.label} homepage offers its own film in the technology section`, () => {
+  test(`${edition.label} homepage offers its own native film with a local poster`, () => {
     const text = read(edition);
     const technology = text.match(/<section id="technik">.*?<\/section>/s)?.[0];
     assert(technology, 'technology section remains available');
     const block = film(technology);
-    assert(block, 'film invitation belongs below the technical content');
+    assert(block, 'film belongs below the technical content');
     assert.equal((text.match(/class="factory-film"/g) || []).length, 1, 'one film invitation per page');
+    const video=block.match(/<video\b[^>]*>/)?.[0];
+    assert(video,'native video is present');
+    for(const attribute of [' controls',' playsinline','preload="none"','width="512"','height="288"','style="max-width:100%;height:auto"','poster="/assets/werksfilm-2026-poster.jpg"','aria-describedby="factory-film-note"'])assert(video.includes(attribute),attribute);
+    assert(!/\ssrc\s*=/.test(video),'MP4 is not attached before an explicit request');
+    const source=video.match(/data-src="([^"]+)"/)?.[1];
+    assert.equal(source,`https://jy-medien.ki-gutachter.workers.dev/werksfilm/2026-v1/${edition.code}.mp4`);
+    assert(video.includes('aria-label="'),'video has a localized accessible name');
+    const start=block.match(/<button\b[^>]*>(.*?)<\/button>/s)?.[0];
+    assert(start?.includes('aria-controls="factory-film-video"'));
+    assert(start.includes(edition.start),'start label follows page language');
+    assert(start.includes(' hidden'),'the script activates its own button');
     const links = [...block.matchAll(/<a\b([^>]*)href="([^"]+)"([^>]*)>/g)];
-    assert.equal(links.length, 1, 'one clear film destination');
-    assert.equal(links[0][2], `https://drive.google.com/file/d/${edition.id}/view`);
+    assert.equal(links.length, 1, 'one direct video fallback');
+    assert.equal(links[0][2], source,'fallback opens the same own-hosted language edition');
     const attributes = links[0][1] + links[0][3];
     assert(attributes.includes('target="_blank"'));
     assert(attributes.includes('rel="noopener noreferrer"'));
-    assert(attributes.includes('aria-describedby="factory-film-note"'));
     const note = block.match(/<p[^>]*id="factory-film-note"[^>]*>(.*?)<\/p>/s)?.[1];
-    assert(note?.includes('Google Drive'), 'destination is visible before clicking');
     assert(note?.includes(edition.label), 'film language is explicitly identified');
     assert(note?.includes(edition.duration), 'verified running time is visible');
     for (const other of editions.filter(x => x !== edition)) {
-      assert(!block.includes(other.id), 'never links another language edition');
+      assert(!block.includes(`/2026-v1/${other.code}.mp4`), 'never links another language edition');
     }
   });
 }
 
-test('film invitations neither preload third-party media nor reintroduce embedded videos', () => {
+test('film blocks have no third-party player, automatic media source or oversized play icon', () => {
   for (const edition of editions) {
     const text = read(edition), block = film(text);
     assert(block, 'film invitation must exist before testing its media behaviour');
-    assert(!/<(?:iframe|embed|object|video|audio|source|track|img)\b|\bautoplay\b/i.test(block));
+    assert(!/<(?:iframe|embed|object|audio|source|track|svg)\b|\bautoplay\b/i.test(block));
+    assert(!/google|youtube|youtu\.be/i.test(block));
+    assert(!/<(?:video|source)\b[^>]*\ssrc\s*=/i.test(block));
     assert(!/youtube\.com|youtu\.be|class="fig-strip"/i.test(text));
     for (const resource of text.matchAll(/<(?:iframe|script|img|video|audio|source|track|embed|object|link)\b[^>]*>/gi)) {
       assert(!/https?:\/\/[^"\s>]*(?:google\.com|googleapis\.com|googleusercontent\.com)/i.test(resource[0]), resource[0]);
@@ -69,11 +73,53 @@ test('film invitations neither preload third-party media nor reintroduce embedde
   }
 });
 
+const activation=fs.readFileSync(path.join(__dirname,'../docs/assets/factory-film.js'),'utf8');
+function player(playback) {
+  const attributes={},handlers={},clicks={},calls=[];
+  const video={
+    dataset:{src:'https://media.example/werksfilm-2026-it.mp4'},
+    getAttribute(name){return attributes[name]||null;},
+    setAttribute(name,value){attributes[name]=value;calls.push(['source',value]);},
+    addEventListener(name,fn){handlers[name]=fn;},
+    focus(){calls.push(['focus']);},
+    play(){calls.push(['play']);return playback?.();},
+  };
+  const start={hidden:true,addEventListener(name,fn){clicks[name]=fn;}};
+  const status={hidden:true};
+  const block={querySelector(selector){return {'.factory-film__video':video,'.factory-film__start':start,'.factory-film__status':status}[selector];}};
+  vm.runInNewContext(activation,{document:{querySelectorAll(){return [block];}}});
+  return {video,start,status,attributes,handlers,clicks,calls};
+}
+
+test('film source is attached only after a deliberate start, then native playback begins', () => {
+  const state=player();
+  assert.deepEqual(state.calls,[],'initialization cannot load or play the film');
+  assert.equal(state.attributes.src,undefined);
+  assert.equal(state.start.hidden,false,'a keyboard-accessible start is available');
+  state.clicks.click();
+  assert.equal(state.attributes.src,state.video.dataset.src);
+  assert.equal(state.calls.filter(call=>call[0]==='play').length,1);
+  assert.equal(state.start.hidden,true,'poster button cannot obstruct native controls');
+  assert.equal(state.status.hidden,true);
+});
+
+test('playback failures expose the localized fallback guidance and recover when playing', async () => {
+  const state=player(()=>Promise.reject(new Error('Unavailable')));
+  state.clicks.click();
+  await Promise.resolve();
+  assert.equal(state.status.hidden,false);
+  state.handlers.playing();
+  assert.equal(state.status.hidden,true);
+  state.handlers.error();
+  assert.equal(state.status.hidden,false);
+});
+
 test('film copy stays concise and does not repeat unverified catalogue claims', () => {
   for (const edition of editions) {
     const block = film(read(edition));
     assert(block);
-    assert(!/45\s*(?:CNC|cent|台)|12[.,]560|357|200|100\s*%|Fremdguss|SKD|TÜV|萊因/i.test(block));
+    const visibleCopy=block.replace(/<[^>]*>/g,' ');
+    assert(!/45\s*(?:CNC|cent|台)|12[.,]560|357|200|100\s*%|Fremdguss|SKD|TÜV|萊因/i.test(visibleCopy));
     assert(block.includes('aria-labelledby="factory-film-title"'));
     assert(/<h3 id="factory-film-title">[^<]+<\/h3>/.test(block));
   }

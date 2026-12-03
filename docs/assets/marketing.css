@@ -1,29 +1,34 @@
 /* Quiet reference note in the company history section. */
 .factory-reference { max-width: 72ch; font-size: 15px; margin-top: 18px; }
 
-/* A single, quiet film invitation; the external player loads only after a click. */
+/* A local poster is visible immediately; the film source is set only on request. */
 .factory-film {
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 20px 36px;
   margin-top: 32px; padding-top: 26px;
   border-top: 1px solid var(--hair);
 }
-.factory-film__copy { flex: 1 1 340px; min-width: 0; }
+.factory-film__copy { flex: 1 1 280px; min-width: 0; }
 .factory-film__copy h3 { margin-bottom: 8px; }
 .factory-film__copy p { margin: 0; max-width: 56ch; font-size: 14.5px; }
-.factory-film__action { flex: 0 1 280px; min-width: 0; }
-.factory-film__link {
-  display: inline-flex; align-items: center; gap: 12px;
-  max-width: 100%; padding: 10px 15px;
-  border: 1px solid var(--navy); border-radius: 4px;
-  font-size: 14px; font-weight: 500; line-height: 1.4;
-  color: var(--navy); text-decoration: none;
+.factory-film__media { flex: 1 1 440px; min-width: 0; max-width: 520px; }
+.factory-film__player { position: relative; border: 1px solid var(--hair); border-radius: 4px; overflow: hidden; background: #111; }
+.factory-film__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.factory-film__start {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  width: 100%; height: 100%; padding: 16px; border: 0;
+  background: transparent; color: #0b3390; cursor: pointer;
+  font: inherit; font-size: 14px; line-height: 1.4;
 }
-.factory-film__link svg { width: 12px; height: 14px; flex: none; }
-.factory-film__link:hover { background: var(--band); text-decoration: none; }
-.factory-film__link:focus-visible { outline: 2px solid var(--navy-soft); outline-offset: 3px; }
-.factory-film__action .note { margin: 8px 0 0; line-height: 1.5; }
+.factory-film__start[hidden] { display: none; }
+.factory-film__start span { max-width: 100%; padding: 10px 16px; background: #fff; border: 1px solid #dcdfe7; border-radius: 4px; box-shadow: 0 2px 12px #0002; }
+.factory-film__start:hover span { background: #f5f6f9; }
+.factory-film__start:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.factory-film__video:focus-visible { outline: 2px solid var(--navy-soft); outline-offset: -3px; }
+.factory-film__media .note { margin: 8px 0 0; line-height: 1.5; }
+.factory-film__fallback { font-size: 12px; text-underline-offset: 3px; }
 @media (max-width: 700px) {
   .factory-film { gap: 16px; }
-  .factory-film__copy, .factory-film__action { flex-basis: 100%; }
+  .factory-film__copy, .factory-film__media { flex-basis: 100%; }
+  .factory-film__media { max-width: 100%; }
 }

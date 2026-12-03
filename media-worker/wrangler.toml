@@ -1,0 +1,14 @@
+name = "jy-medien"
+account_id = "97bdf6ed3d328cac44e2dda1f88c65f0"
+main = "src/worker.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+preview_urls = false
+
+[[r2_buckets]]
+binding = "MEDIEN"
+bucket_name = "jy-medien"
+jurisdiction = "eu"
+
+[observability]
+enabled = false

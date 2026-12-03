@@ -186,7 +186,8 @@
 <link rel="stylesheet" href="/assets/auslegung-embed.css">
 <script defer src="/assets/auslegung-embed.js"></script>
 <link rel="stylesheet" href="/assets/catalogue.css">
-<link rel="stylesheet" href="/assets/marketing.css?v=9f3acf639479">
+<link rel="stylesheet" href="/assets/marketing.css?v=44725cd1002f">
+<script defer src="/assets/factory-film.js?v=217cfbeca6a6"></script>
 </head>
 <body>
 
@@ -303,9 +304,14 @@
         <h3 id="factory-film-title">走進台南廠區</h3>
         <p>了解正曜的設計、機械加工與組裝。</p>
       </div>
-      <div class="factory-film__action">
-        <a class="factory-film__link" href="https://drive.google.com/file/d/1wm6wA7wEszgzzkPWtV7bnldjqMDshIP5/view" target="_blank" rel="noopener noreferrer" aria-describedby="factory-film-note"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M1 1L11 7L1 13Z" fill="currentColor"/></svg><span>觀看 2026 年企業影片</span></a>
-        <p class="note" id="factory-film-note">影片將在 Google Drive 開啟 · 繁體中文 · 5 分 08 秒</p>
+      <div class="factory-film__media">
+        <div class="factory-film__player">
+          <video class="factory-film__video" id="factory-film-video" controls playsinline preload="none" width="512" height="288" style="max-width:100%;height:auto" poster="/assets/werksfilm-2026-poster.jpg" data-src="https://jy-medien.ki-gutachter.workers.dev/werksfilm/2026-v1/zh.mp4" aria-label="2026 年繁體中文企業影片" aria-describedby="factory-film-note" tabindex="0"></video>
+          <button class="factory-film__start" type="button" aria-controls="factory-film-video" hidden><span>播放影片</span></button>
+        </div>
+        <p class="note" id="factory-film-note">繁體中文 · 5 分 08 秒</p>
+        <p class="note factory-film__status" role="status" hidden>目前無法在此播放影片，請使用下方的影片連結。</p>
+        <a class="factory-film__fallback" href="https://jy-medien.ki-gutachter.workers.dev/werksfilm/2026-v1/zh.mp4" target="_blank" rel="noopener noreferrer">另開視窗觀看影片</a>
       </div>
     </aside>
   </div>
