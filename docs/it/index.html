@@ -187,7 +187,7 @@
 <script defer src="/assets/auslegung-embed.js"></script>
 <link rel="stylesheet" href="/assets/catalogue.css">
 <link rel="stylesheet" href="/assets/marketing.css?v=44725cd1002f">
-<script defer src="/assets/factory-film.js?v=217cfbeca6a6"></script>
+<script defer src="/assets/factory-film.js?v=47ea2ecce686"></script>
 </head>
 <body>
 
@@ -306,7 +306,9 @@
       </div>
       <div class="factory-film__media">
         <div class="factory-film__player">
-          <video class="factory-film__video" id="factory-film-video" controls playsinline preload="none" width="512" height="288" style="max-width:100%;height:auto" poster="/assets/werksfilm-2026-poster.jpg" data-src="https://jy-medien.ki-gutachter.workers.dev/werksfilm/2026-v1/it.mp4" aria-label="Film aziendale 2026 in italiano" aria-describedby="factory-film-note" tabindex="0"></video>
+          <video class="factory-film__video" id="factory-film-video" controls playsinline preload="none" width="512" height="288" style="max-width:100%;height:auto" poster="/assets/werksfilm-2026-poster.jpg" data-src="https://jy-medien.ki-gutachter.workers.dev/werksfilm/2026-v1/it.mp4" aria-label="Film aziendale 2026 in italiano" aria-describedby="factory-film-note" tabindex="0">
+            <track kind="captions" srclang="it" label="Italiano" data-src="/assets/untertitel/it.vtt">
+          </video>
           <button class="factory-film__start" type="button" aria-controls="factory-film-video" hidden><span>Avvia il film</span></button>
         </div>
         <p class="note" id="factory-film-note">Italiano · 5:08 min</p>
