@@ -32,6 +32,8 @@ for (const edition of editions) {
     const block = film(technology);
     assert(block, 'film belongs below the technical content');
     assert.equal((text.match(/class="factory-film"/g) || []).length, 1, 'one film invitation per page');
+    assert(block.includes('id="im-werk"'), 'published factory-film links reach the player');
+    assert.equal((text.match(/id="im-werk"/g) || []).length, 1, 'factory-film anchor is unique');
     const video=block.match(/<video\b[^>]*>/)?.[0];
     assert(video,'native video is present');
     for(const attribute of [' controls',' playsinline','preload="none"','width="512"','height="288"','style="max-width:100%;height:auto"','poster="/assets/werksfilm-2026-poster.jpg"','aria-describedby="factory-film-note"'])assert(video.includes(attribute),attribute);
