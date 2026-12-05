@@ -14,6 +14,7 @@
 .factory-film__media { flex: 1 1 440px; min-width: 0; max-width: 520px; }
 .factory-film__player { position: relative; border: 1px solid var(--hair); border-radius: 4px; overflow: hidden; background: #111; }
 .factory-film__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.factory-film__video::cue { white-space: pre-line; }
 .factory-film__start {
   position: absolute; inset: 0; display: grid; place-items: center;
   width: 100%; height: 100%; padding: 16px; border: 0;

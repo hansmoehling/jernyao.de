@@ -14,6 +14,11 @@ const editions = [
 ];
 const read = edition => fs.readFileSync(path.join(__dirname, '../docs', edition.directory, 'index.html'), 'utf8');
 const film = text => text.match(/<aside\b[^>]*class="factory-film"[^>]*>.*?<\/aside>/s)?.[0];
+const captionSource = code => {
+  const content=fs.readFileSync(path.join(__dirname,'../docs/assets/untertitel',code+'.vtt'),'utf8').replace(/\r\n/g,'\n');
+  const version=createHash('sha256').update(content).digest('hex').slice(0,12);
+  return `/assets/untertitel/${code}.vtt?v=${version}`;
+};
 
 test('homepage film styles and activation script use content-based cache keys', () => {
   for (const asset of ['marketing.css','factory-film.js']) {
@@ -45,7 +50,8 @@ for (const edition of editions) {
     assert(tracks[0].includes('kind="captions"'));
     assert(tracks[0].includes(`srclang="${edition.code==='zh'?'zh-Hant':edition.code}"`));
     assert(tracks[0].includes(`label="${edition.label}"`));
-    assert(tracks[0].includes(`data-src="/assets/untertitel/${edition.code}.vtt"`));
+    assert(tracks[0].includes(`data-src="${captionSource(edition.code)}"`),
+      'returning visitors must receive the current caption content and layout');
     assert(!/\ssrc\s*=|\sdefault(?:\s|>)/.test(tracks[0]),'captions stay inert before film start');
     assert(video.includes('aria-label="'),'video has a localized accessible name');
     const start=block.match(/<button\b[^>]*>(.*?)<\/button>/s)?.[0];
@@ -89,7 +95,7 @@ function player(playback, options={}) {
   const tracks=[caption];
   tracks.addEventListener=(name,fn)=>{trackHandlers[name]=fn;};
   const trackElement={
-    dataset:{src:'/assets/untertitel/it.vtt'},
+    dataset:{src:captionSource('it')},
     getAttribute(name){return trackAttributes[name]||null;},
     setAttribute(name,value){trackAttributes[name]=value;calls.push(['track',value]);},
   };
@@ -124,7 +130,7 @@ test('film source is attached only after a deliberate start, then native playbac
   assert.equal(state.start.hidden,false,'a keyboard-accessible start is available');
   state.clicks.click();
   assert.equal(state.attributes.src,state.video.dataset.src);
-  assert.equal(state.trackAttributes.src,'/assets/untertitel/it.vtt');
+  assert.equal(state.trackAttributes.src,captionSource('it'),'caption cache key survives activation');
   assert.equal(state.caption.mode,'disabled','sound is enabled, captions stay opt-in');
   assert.equal(state.calls.filter(call=>call[0]==='play').length,1);
   assert.equal(state.start.hidden,true,'poster button cannot obstruct native controls');
@@ -199,7 +205,7 @@ test('all caption cues stay in the top of the frame with valid monotonic timings
     let previousEnd=0;
     const seconds=value=>value.split(':').reduce((total,part)=>total*60+Number(part),0);
     for(const cue of cues) {
-      assert.equal(cue[3].trim(),'line:8% position:50% align:center','caption position avoids lower information panels');
+      assert.equal(cue[3].trim(),'line:8%,start position:50%,center size:90% align:center','bounded caption box avoids clipping and lower information panels');
       const start=seconds(cue[1]),end=seconds(cue[2]);
       assert(start>=previousEnd&&end>start,'cue timings are ordered and do not overlap');
       assert(end<=308,'captions end within the factory film');
