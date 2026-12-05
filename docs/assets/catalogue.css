@@ -2,4 +2,5 @@
 .hero-img img { height: auto; opacity: 1; mask-image: none; -webkit-mask-image: none; }
 .catalogue-downloads { display: flex; flex-wrap: wrap; gap: .35em 1.4em; }
 .catalogue-downloads a { text-underline-offset: 3px; }
+.catalogue-downloads .catalogue-preview { font-weight: 500; }
 .catalogue-downloads .catalogue-original { color: var(--mid); }
