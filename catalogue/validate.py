@@ -55,10 +55,16 @@ class Links(HTMLParser):
             href=dict(attrs).get('href','')
             if href.startswith('/downloads/'): self.links.append(href)
 
+catalogue_links={
+    '/downloads/jern-yao-spezifikationen-2023-04-de.pdf',
+    '/downloads/jern-yao-specifiche-tecniche-2023-04-it.pdf',
+    '/downloads/jern-yao-specifications-2023-04-en-zh.pdf',
+}
+brochure_links={f'/downloads/jern-yao-imagebroschuere-2026-{lang}.pdf' for lang in ('de','en','it','sl')}
 for lang in ('de','en','it','sl','zh'):
     path=b.ROOT/'docs'/('' if lang=='de' else lang)/'index.html'
     parser=Links(); parser.feed(path.read_text(encoding='utf-8'))
-    assert len(parser.links)==3,(lang,parser.links)
+    assert set(parser.links)==catalogue_links|brochure_links,(lang,parser.links)
     for link in parser.links: assert (b.ROOT/'docs'/link.lstrip('/')).is_file(),link
     assert '/assets/catalogue.css' in path.read_text(encoding='utf-8')
-print(json.dumps({'status':'OK','pdfs':reports,'localDownloadLinks':15,'sourceTables':28,'sourceModels':357},ensure_ascii=False,indent=2))
+print(json.dumps({'status':'OK','pdfs':reports,'localDownloadLinks':35,'sourceTables':28,'sourceModels':357},ensure_ascii=False,indent=2))

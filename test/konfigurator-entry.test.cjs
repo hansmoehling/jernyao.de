@@ -1,0 +1,125 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const html=fs.readFileSync(path.join(__dirname,'../docs/konfigurator/index.html'),'utf8');
+const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const machines=JSON.parse(html.match(/<script id="daten" type="application\/json">(.*?)<\/script>/s)[1]);
+function exported(marker){const script=scripts.find(s=>s.slice(0,350).includes(marker));assert(script,marker);const context={module:{exports:{}},URLSearchParams};vm.runInNewContext(script,context);return context.module.exports;}
+const D=exported('root.JYMachineDirect=api'),P=exported('root.JYMachinePlausibility=api');
+const I=exported('root.JYI18N=api');
+
+class Element {
+  constructor(){this.listeners={};this.dataset={};this.attrs={};this.hidden=false;this.value='';this.checked=false;this.textContent='';this.innerHTML='';this.validity={badInput:false};}
+  setAttribute(name,value){this.attrs[name]=String(value);}
+  getAttribute(name){return this.attrs[name];}
+  addEventListener(name,fn){this.listeners[name]=fn;}
+  appendChild(){}
+  closest(){return this;}
+  focus(){}
+}
+function mounted(search){
+  const ids={};for(const id of ['machine-direct','direct-filters','direct-results','direct-conflicts','direct-turn-length','direct-error','direct-count','direct-show-all','part-configurator'])ids[id]=new Element();
+  ids.daten={textContent:JSON.stringify(machines)};
+  const form=ids['direct-filters'];form.elements={};
+  for(const name of ['family','rotational',...D.NUMERIC_KEYS]){form.elements[name]=new Element();form.elements[name].name=name;}
+  form.elements.family.options=['','bolt','parts','nut'].map(value=>Object.assign(new Element(),{value}));
+  const stations=[...html.matchAll(/data-direct-station="(\d+)"/g)].map(match=>{const el=new Element();el.dataset.directStation=match[1];return el;});
+  assert.equal(stations.length,7);
+  form.querySelectorAll=selector=>selector==='[data-direct-station]'?stations:[];
+  const tabs=['direct','part'].map(mode=>{const el=new Element();el.dataset.configuratorMode=mode;return el;});
+  const example=new Element(),events={};let language=new URLSearchParams(search).get('lang')||'de';
+  const win={location:{search},JY_SHOW_PRICES:false,JYMachinePlausibility:P,JYI18N:I,JYLocale:{get language(){return language;},t:s=>I.t(s,language),apply(){}},addEventListener:(name,fn)=>events[name]=fn,
+    document:{getElementById:id=>ids[id],createElement:()=>new Element(),querySelector:()=>example,querySelectorAll:()=>tabs}};
+  D.mount(win);
+  return{ids,form,stations,tabs,changeLanguage(value){language=value;events['jy-languagechange']();},showAll(){ids['direct-show-all'].listeners.click();},reset(){form.listeners.reset({preventDefault(){}});},models(){return[...ids['direct-results'].innerHTML.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m=>m[1]);}};
+}
+
+const groups={JBF:['JBF'],JBP:['JBP','JNP','JPF'],JNF:['JNF','JNL','JNFP','JNFR']};
+for(const [series,families]of Object.entries(groups))for(const lang of ['de','it','sl','en','zh']){
+  test(`${series} deep link starts the visible family group in direct mode (${lang})`,()=>{
+    const p=mounted(`?series=${series}&lang=${lang}`);p.showAll();
+    const expected=machines.filter(m=>families.includes(m.f)).map(m=>m.m).sort();
+    assert.deepEqual(p.models().sort(),expected);
+    assert.equal(p.form.elements.family.value,{JBF:'bolt',JBP:'parts',JNF:'nut'}[series]);
+    assert.equal(p.tabs[0].getAttribute('aria-selected'),'true');
+    assert.equal(p.ids['machine-direct'].hidden,false);
+    assert.equal(p.ids['part-configurator'].hidden,true);
+    assert(p.stations.every(b=>b.getAttribute('aria-pressed')==='false'));
+    p.changeLanguage('en');
+    assert.deepEqual(p.models().sort(),expected,'Language changes must preserve the initial filters');
+    assert(!/[€]|\bEUR\b/.test(p.ids['direct-results'].innerHTML));
+  });
+}
+
+test('six-station entry uses exact station count, updates visible buttons and resets without reapplying URL',()=>{
+  const p=mounted('?series=JBP&stations=6&lang=sl');p.showAll();
+  const expected=machines.filter(m=>groups.JBP.includes(m.f)&&m.st===6).map(m=>m.m).sort();
+  assert(expected.length>0);assert.deepEqual(p.models().sort(),expected);
+  p.stations.forEach(b=>assert.equal(b.getAttribute('aria-pressed'),String(b.dataset.directStation==='6')));
+  p.reset();p.showAll();
+  assert.equal(p.form.elements.family.value,'');
+  assert.equal(p.models().length,363);
+  assert(p.stations.every(b=>b.getAttribute('aria-pressed')==='false'));
+});
+
+test('invalid URL fields are ignored independently; valid impossible combinations remain visible and require deliberate correction',()=>{
+  for(const value of ['0','9','6.0','6,7','-2','NaN','<script>']){
+    const p=mounted('?series=JBF&stations='+encodeURIComponent(value));p.showAll();
+    assert.equal(p.models().length,machines.filter(m=>m.f==='JBF').length);
+    assert(p.stations.every(b=>b.getAttribute('aria-pressed')==='false'));
+  }
+  const unknown=mounted('?series=UNKNOWN&stations=6');unknown.showAll();
+  assert.equal(unknown.form.elements.family.value,'');
+  assert.equal(unknown.models().length,machines.filter(m=>m.st===6).length);
+  const impossible=mounted('?series=JNF&stations=2');
+  assert.equal(impossible.models().length,0);
+  assert.equal(impossible.form.elements.family.value,'nut');
+  assert.equal(impossible.stations[0].getAttribute('aria-pressed'),'true');
+  assert.equal(impossible.ids['direct-conflicts'].hidden,false);
+});
+
+test('entry filters remain editable through the production controller',()=>{
+  const p=mounted('?series=JBP&stations=6');
+  p.form.elements.family.value='bolt';p.form.listeners.change({target:p.form.elements.family});p.showAll();
+  assert.deepEqual(p.models().sort(),machines.filter(m=>m.f==='JBF'&&m.st===6).map(m=>m.m).sort());
+  const station=p.stations.find(b=>b.dataset.directStation==='6');
+  p.form.listeners.click({target:station});p.showAll();
+  assert.equal(p.models().length,machines.filter(m=>m.f==='JBF').length);
+});
+
+test('rendered machine cards translate weight in every language and use Taiwan terminology consistently',()=>{
+  for(const [language,label]of Object.entries({de:'Gewicht',it:'Peso',sl:'Masa',en:'Weight',zh:'重量'})){
+    const p=mounted('?series=JNF&stations=6&lang='+language),cards=p.ids['direct-results'].innerHTML;
+    assert(cards.includes('<dt>'+label+'</dt>'),language);
+    if(language!=='de')assert(!cards.includes('Gewicht'),language);
+    if(language==='zh')assert(cards.includes('螺帽')&&!cards.includes('螺母'));
+  }
+  assert.equal(I.t('Maschinen','zh'),'機台');
+  assert.equal(I.t('Muttern','zh'),'螺帽');
+  assert(!Object.values(I.catalog).some(values=>/螺母|鍵財/.test(values[3])));
+});
+
+test('Taiwan expert terms, language metadata and all translation placeholders are preserved',()=>{
+  assert.equal(I.htmlLang('zh'),'zh-Hant');assert.equal(I.numberLocale('zh'),'zh-TW');
+  const terms={
+    'Expertenkonfigurator':'專業選型配置器',
+    'Direkt über Maschinen-Kennwerte filtern':'依機台規格直接篩選',
+    'Über Bauteil & Stadiengang auslegen':'依零件與鍛造道次規劃',
+    'Schneid-Ø max.':'最大剪斷直徑',
+    'Matrize Ø × L':'主模外徑 × 長度',
+    'Stempel Ø × L':'沖模外徑 × 長度',
+    'Richtpreis einholen':'索取參考報價',
+    'Zur Anfrage hinzufügen':'加入詢價清單'
+  };
+  for(const [key,value]of Object.entries(terms)){assert(html.includes(key),key);assert.equal(I.t(key,'zh'),value);}
+  for(const [key,translations]of Object.entries(I.catalog)){
+    const placeholders=s=>Array.from(s.matchAll(/\{([A-Za-z0-9_]+)\}/g),m=>m[1]).sort();
+    assert.equal(translations.length,4,key);
+    for(const text of translations){assert(text.trim(),key);assert.deepEqual(placeholders(text),placeholders(key),key);}
+  }
+  assert(!/zh-Hans|简体中文/.test(html));
+  assert(/<details id="impressum"(?:\s[^>]*)?>/.test(html));
+  assert(html.includes('<details id="datenschutz">'));
+});

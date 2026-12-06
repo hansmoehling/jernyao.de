@@ -52,9 +52,14 @@ test('public configurator is indexable and embedded enquiry stays excluded', () 
 test('sitemap lists existing public pages and catalogues without embedded duplicates', () => {
   const sitemap=read('sitemap.xml');
   const locations=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(locations.length,14);assert.equal(new Set(locations).size,14);
+  assert.equal(new Set(locations).size,locations.length);
   for(const directory of ['', 'it/', 'sl/', 'en/', 'zh/'])
     assert(locations.includes('https://jernyao.de/'+directory+'katalog/'));
+  for(const directory of ['', 'it/', 'sl/', 'en/', 'zh/'])
+    for(const family of ['bolzenpressen','formteilpressen','mutternpressen'])
+      assert(locations.includes('https://jernyao.de/'+directory+family+'/'));
+  for(const language of ['de','en','it','sl'])
+    assert(locations.includes('https://jernyao.de/downloads/jern-yao-imagebroschuere-2026-'+language+'.pdf'));
   for(const location of locations){const relative=location.replace('https://jernyao.de/','');assert(fs.existsSync(path.join(root,relative.endsWith('/')||!relative?relative+'index.html':relative)),location);}
   assert(!locations.some(url=>url.includes('auslegung')));
   assert(read('robots.txt').includes('Sitemap: https://jernyao.de/sitemap.xml'));

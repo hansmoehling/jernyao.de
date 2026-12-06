@@ -188,6 +188,130 @@
 <link rel="stylesheet" href="/assets/catalogue.css?v=20261206">
 <link rel="stylesheet" href="/assets/marketing.css?v=bf492bc726f1">
 <script defer src="/assets/factory-film.js?v=47ea2ecce686"></script>
+<script src="/assets/legal.js?v=dabb313e3b68" defer></script>
+<script id="jy-structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.jernyao.com/#organization",
+      "name": "Jern Yao Enterprises Co., Ltd.",
+      "alternateName": "正曜企業股份有限公司",
+      "url": "https://www.jernyao.com/",
+      "logo": "https://jernyao.de/assets/logo.png",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Taiwan Unified Business No.",
+        "value": "22965105"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 109, Shengli Rd., Rende Dist.",
+        "addressLocality": "Tainan City",
+        "postalCode": "71758",
+        "addressCountry": "TW"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://jernyao.de/#hans-moehling",
+      "name": "Hans Möhling",
+      "email": "info@jernyao.de",
+      "telephone": "+491711070010",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "c/o Burja d.o.o., Slovenceva Ulica 15",
+        "postalCode": "1000",
+        "addressLocality": "Ljubljana",
+        "addressCountry": "SI"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jernyao.de/#website",
+      "url": "https://jernyao.de/",
+      "name": "Jern Yao · Hans Möhling",
+      "publisher": {
+        "@id": "https://jernyao.de/#hans-moehling"
+      },
+      "inLanguage": [
+        "de",
+        "en",
+        "it",
+        "sl",
+        "zh-Hant"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jernyao.de/zh/#page",
+      "url": "https://jernyao.de/zh/",
+      "name": "Jern Yao 德語區",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://jernyao.de/#website"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://jernyao.de/zh/#factory-film",
+      "name": "走進台南廠區",
+      "description": "了解正曜的設計、機械加工與組裝。",
+      "thumbnailUrl": "https://jernyao.de/assets/werksfilm-2026-poster.jpg",
+      "uploadDate": "2026-12-03",
+      "contentUrl": "https://jy-medien.ki-gutachter.workers.dev/werksfilm/2026-v1/zh.mp4",
+      "inLanguage": "zh-Hant"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jernyao.de/zh/#machine-families",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "@id": "https://jernyao.de/zh/bolzenpressen/#series",
+            "name": "螺絲成型機 · JBF",
+            "url": "https://jernyao.de/zh/bolzenpressen/",
+            "category": "螺絲成型機",
+            "manufacturer": {
+              "@id": "https://www.jernyao.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "@id": "https://jernyao.de/zh/formteilpressen/#series",
+            "name": "特殊零件成型機 · JBP · JNP · JPF",
+            "url": "https://jernyao.de/zh/formteilpressen/",
+            "category": "特殊零件成型機",
+            "manufacturer": {
+              "@id": "https://www.jernyao.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "@id": "https://jernyao.de/zh/mutternpressen/#series",
+            "name": "螺帽成型機 · JNF · JNL · JNFP · JNFR",
+            "url": "https://jernyao.de/zh/mutternpressen/",
+            "category": "螺帽成型機",
+            "manufacturer": {
+              "@id": "https://www.jernyao.com/#organization"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}</script>
 </head>
 <body>
 
@@ -239,15 +363,15 @@
         </thead>
         <tbody>
           <tr>
-            <td class="series">JBF<span class="sub">螺栓成型機</span></td>
+            <td class="series"><a href="/zh/bolzenpressen/">JBF</a><span class="sub">螺栓成型機</span></td>
             <td>2&ndash;6</td><td>3&ndash;46 mm</td><td>M3&ndash;M36, 切斷長度至 515 mm,壓造力至 880 噸</td><td>至 350 min<sup>&minus;1</sup></td>
           </tr>
           <tr>
-            <td class="series">JBP &middot; JNP &middot; JPF<span class="sub">零件成型機</span></td>
+            <td class="series"><a href="/zh/formteilpressen/">JBP &middot; JNP &middot; JPF</a><span class="sub">零件成型機</span></td>
             <td>3&ndash;8</td><td>7&ndash;45 mm</td><td>切斷長度至 450 mm,壓造力至 930 噸</td><td>至 320 min<sup>&minus;1</sup></td>
           </tr>
           <tr>
-            <td class="series">JNF &middot; JNL &middot; JNFP &middot; JNFR<span class="sub">螺帽成型機</span></td>
+            <td class="series"><a href="/zh/mutternpressen/">JNF &middot; JNL &middot; JNFP &middot; JNFR</a><span class="sub">螺帽成型機</span></td>
             <td>5&ndash;6</td><td>8&ndash;50 mm</td><td>M5&ndash;M33,壓造力至 1,100 噸,亦有長衝程機型</td><td>至 450 min<sup>&minus;1</sup></td>
           </tr>
         </tbody>
@@ -255,6 +379,7 @@
     </div>
     <div class="note">規格依原廠資料;以各機型之型錄為準。型錄備索。</div>
     <p class="note catalogue-downloads"><a class="catalogue-preview" href="/zh/katalog/" hreflang="zh-Hant">瀏覽規格型錄</a><a class="catalogue-original" href="/downloads/jern-yao-specifications-2023-04-en-zh.pdf" target="_blank" rel="noopener" type="application/pdf">原版 EN/中文 (PDF)</a><a href="/downloads/jern-yao-spezifikationen-2023-04-de.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="de">德文版 (PDF)</a><a href="/downloads/jern-yao-specifiche-tecniche-2023-04-it.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="it">義大利文版 (PDF)</a></p>
+    <p class="note catalogue-downloads brochure-downloads"><span>2026 企業與技術型錄</span><a href="/downloads/jern-yao-imagebroschuere-2026-en.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="en">English (PDF)</a><a href="/downloads/jern-yao-imagebroschuere-2026-de.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="de">Deutsch (PDF)</a><a href="/downloads/jern-yao-imagebroschuere-2026-it.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="it">Italiano (PDF)</a><a href="/downloads/jern-yao-imagebroschuere-2026-sl.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="sl">Slovenščina (PDF)</a></p>
   </div>
 </section>
 
@@ -383,8 +508,11 @@
   <div class="wrap legal">
     <details id="impressum">
       <summary>法律聲明</summary>
-      <p>Hans Moehling &middot; Jern Yao Enterprises Co., Ltd. 德國、奧地利與瑞士獨家代理。<br>
-      電子郵件:jernyao@techno.parts &middot; 電話:+49 171 10 700 10</p>
+      <div class="legal-body">
+        <p><strong>網站經營者與內容負責人</strong><br>Hans Möhling<br>c/o Burja d.o.o.<br>Slovenceva Ulica 15<br>1000 Ljubljana · 斯洛維尼亞</p>
+        <p>Jern Yao 於德國、奧地利及瑞士的獨家代理。詢價、專案規劃與供應商聯絡窗口：<br>電子郵件: <a href="mailto:info@jernyao.de">info@jernyao.de</a> · <a href="mailto:jernyao@techno.parts">jernyao@techno.parts</a><br>電話: <a href="tel:+491711070010">+49 171 10 700 10</a></p>
+        <p><strong>製造商與總廠 · 供應商建檔資料</strong><br>Jern Yao Enterprises Co., Ltd. · 正曜企業股份有限公司<br>No. 109, Shengli Rd., Rende Dist., Tainan City 71758, Taiwan (R.O.C.)<br>統一編號（台灣）: 22965105<br>代表人：蔡念祖（Alec Tsai），董事長<br>製造商網站: <a href="https://www.jernyao.com/" target="_blank" rel="noopener">www.jernyao.com</a></p>
+      </div>
     </details>
     <details id="datenschutz">
       <summary>隱私聲明</summary>

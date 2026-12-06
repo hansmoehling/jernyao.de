@@ -82,7 +82,7 @@ L={
    ('Zeichen und Änderungen', 'Ein Strich entspricht einem Strich im Original; eine leere Zelle bleibt leer. Daraus wird keine technische Eignung oder Nichteignung abgeleitet. Der Hersteller behält Änderungen von Konstruktion und Spezifikationen ohne Vorankündigung vor.'),
   ],
   'footer_note':'Ausbringung abhängig von Teil, Werkstoff und Drahtzugfestigkeit. KO in Klammern: Produktlänge bei Wendetransfer.',
-  'imprint':'Herkunft dieser Ausgabe', 'retypeset':'Deutsche Fachbegriffe und neuer Tabellensatz für jernyao.de. Technische Werte nach dem Herstellerkatalog; redaktioneller Stand 03.12.2026.',
+  'imprint':'Herkunft dieser Ausgabe & Hersteller', 'retypeset':'Deutsche Fachbegriffe und neuer Tabellensatz für jernyao.de. Technische Werte nach dem Herstellerkatalog; redaktioneller Stand 06.12.2026.',
  },
  'it':{
   'title':'Stampatrici multistazione', 'subtitle':'Dati tecnici per lo stampaggio a freddo', 'edition':'Edizione italiana',
@@ -99,7 +99,7 @@ L={
    ('Segni e modifiche', 'Un trattino corrisponde a un trattino nell’originale; le celle vuote restano vuote. Questi segni non attestano né escludono l’idoneità tecnica. Il costruttore si riserva di modificare progetti e specifiche senza preavviso.'),
   ],
   'footer_note':'Produzione legata a pezzo, materiale e resistenza del filo. KO tra parentesi: lunghezza del pezzo per il ribaltamento.',
-  'imprint':'Origine di questa edizione', 'retypeset':'Terminologia italiana e nuova impaginazione per jernyao.de. Valori tecnici tratti dal catalogo del costruttore; redazione del 03.12.2026.',
+  'imprint':'Origine di questa edizione & costruttore', 'retypeset':'Terminologia italiana e nuova impaginazione per jernyao.de. Valori tecnici tratti dal catalogo del costruttore; redazione del 06.12.2026.',
  }
 }
 
@@ -215,7 +215,7 @@ def tablepage(c,t,indices,part,nparts,lang,page):
     footer(c,lang,page,f"{d['original']} {t['printedPage']}")
     c.showPage()
 
-def cover(c,lang,count):
+def cover(c,lang,count,online_count):
     d=L[lang]; c.bookmarkPage('cover'); c.addOutlineEntry(d['catalog'],'cover',level=0)
     text(c,'JERN YAO',M,H-48,'Bold',15,NAVY)
     text(c,'2023 / 04',W-M,H-48,'Body',12,GREY,'right')
@@ -225,7 +225,8 @@ def cover(c,lang,count):
     c.drawImage(str(ROOT/'docs/assets/jbp-41b6s.jpg'),190,63,width=620,height=340,preserveAspectRatio=True,anchor='c',mask='auto')
     text(c,d['edition'],M,126,'Bold',12,NAVY)
     para(c,d['coverline'],M,107,185,10,GREY)
-    text(c,f"{count} "+d['models'],M,65,'Body',11,NAVY)
+    text(c,f"{count} "+('Tabellenmodelle' if lang=='de' else 'modelli nelle tabelle'),M,65,'Body',11,NAVY)
+    text(c,f'{online_count} im Online-Konfigurator' if lang=='de' else f'{online_count} nel configuratore online',M,49,'Body',9,GREY)
     footer(c,lang,1,'jernyao.de')
     c.showPage()
 
@@ -292,21 +293,31 @@ def endpage(c,lang,page,facts):
     c.linkURL('mailto:'+email,(contact_x,contact_y-3,contact_x+email_width,contact_y+13),relative=0)
     c.linkURL('tel:+491711070010',(phone_x,contact_y-3,phone_x+pdfmetrics.stringWidth(telephone,'Body',13),contact_y+13),relative=0)
     web_y=card_top-101
-    text(c,'https://jernyao.de',contact_x,web_y,'Bold',11,NAVY)
-    c.linkURL('https://jernyao.de',(contact_x,web_y-3,contact_x+pdfmetrics.stringWidth('https://jernyao.de','Bold',11),web_y+12),relative=0)
+    website='https://jernyao.de/' if lang=='de' else 'https://jernyao.de/it/'
+    text(c,website,contact_x,web_y,'Bold',11,NAVY)
+    c.linkURL(website,(contact_x,web_y-3,contact_x+pdfmetrics.stringWidth(website,'Bold',11),web_y+12),relative=0)
 
-    # Manufacturer contact facts retained in the language-independent form of the source.
-    if facts:
-        y=card_bottom-24
-        text(c,'Herstellerkontakte im Originalkatalog 2023' if lang=='de' else 'Contatti del costruttore nel catalogo originale 2023',M,y,'Bold',11,NAVY)
-        y-=22
-        for i,company in enumerate(facts.get('companies',[])):
-            x=M+i*(W-2*M)/2
-            label=company['name']
-            para(c,label,x,y,(W-2*M)/2-18,9.5,INK,'Bold')
-            content=company['address']+'\nTel. +'+company['telephone']+'\nFax +'+company['fax']
-            if company.get('email'): content+='\n'+company['email']
-            para(c,content,x,y-21,(W-2*M)/2-18,9.5,GREY)
+    # Current manufacturer identity is separate from the representative above.
+    # Historical Taiwan / Shanghai sales contacts stay in the unchanged original PDF.
+    y=card_bottom-25
+    text(c,'Hersteller und Stammsitz' if lang=='de' else 'Costruttore e sede centrale',M,y,'Bold',11,NAVY)
+    y-=20
+    english_name='JERN YAO ENTERPRISES CO., LTD.'
+    text(c,english_name,M,y,'Bold',10,INK)
+    chinese_x=M+pdfmetrics.stringWidth(english_name,'Bold',10)+10
+    text(c,'正曜企業股份有限公司',chinese_x,y,'CJK',9,INK)
+    y-=18
+    text(c,'No. 109, Shengli Rd., Rende Dist., Tainan City 71758, Taiwan (R.O.C.)',M,y,size=9.5,color=GREY)
+    y-=15
+    text(c,'Unified Business No. (Taiwan): 22965105',M,y,size=9.5,color=GREY)
+    y-=15
+    role='Chairman: '
+    text(c,role,M,y,size=9.5,color=GREY)
+    name_x=M+pdfmetrics.stringWidth(role,'Body',9.5)
+    text(c,'蔡念祖',name_x,y,'CJK',9.5,GREY)
+    text(c,' (Alec Tsai)',name_x+pdfmetrics.stringWidth('蔡念祖','CJK',9.5),y,size=9.5,color=GREY)
+    y-=21
+    para(c,'Anfragen, Lieferantenanlage und technische Projektierung über Hans Möhling: info@jernyao.de.' if lang=='de' else 'Richieste, anagrafica fornitori e progettazione tecnica tramite Hans Möhling: info@jernyao.de.',M,y,W-2*M,9.5,GREY)
     footer(c,lang,page); c.showPage()
 
 def load():
@@ -326,12 +337,16 @@ def main():
         ch=chunks(len(t['models'])); plan[ti]=list(range(page,page+len(ch))); page+=len(ch)
     models=[m for t in tables for m in t['models']]
     assert len(models)==len(set(models)), 'Duplicate source models'
+    online_html=(ROOT/'docs/konfigurator/index.html').read_text(encoding='utf-8')
+    online_json=re.search(r'<script id="daten" type="application/json">(.*?)</script>',online_html,re.S)
+    assert online_json, 'Missing online model dataset'
+    online_count=len({m['m'] for m in json.loads(online_json.group(1))})
     for lang in ['de','it']:
         filename='jern-yao-spezifikationen-2023-04-de.pdf' if lang=='de' else 'jern-yao-specifiche-tecniche-2023-04-it.pdf'
         c=canvas.Canvas(str(OUT/filename),pagesize=(W,H),pageCompression=1)
         c.setTitle(L[lang]['catalog']+' | Jern Yao | '+L[lang]['edition']); c.setAuthor('jernyao.de · Hans Möhling')
         c.setSubject('Jern Yao 2023.04 V001'); c.setViewerPreference('DisplayDocTitle','true')
-        cover(c,lang,len(models)); contents(c,lang,tables,plan); guide(c,lang)
+        cover(c,lang,len(models),online_count); contents(c,lang,tables,plan); guide(c,lang)
         for ti,t in enumerate(tables):
             ch=chunks(len(t['models']))
             c.bookmarkPage(f'table-{ti}'); c.addOutlineEntry(t['family']+' · '+t['models'][0]+' - '+t['models'][-1],f'table-{ti}',level=0)

@@ -12,3 +12,11 @@ Der Cloudflare-Dienst gibt Preise ausschließlich nach geprüfter serverseitiger
 `docs/assets/auslegung-embed.js` übernimmt Höhenänderungen nur von der eingebetteten Seite derselben Herkunft. Die vorhandenen Hauptseiteninhalte und Sprachpfade bleiben erhalten. GitHub Pages veröffentlicht `main:/docs` auf `jernyao.de`.
 
 Die öffentliche Zeichnungsanfrage verwendet `zh-Hant` und lokale, sprachabhängige Katalog-PDFs. Diese Anpassungen liegen im internen Exportgenerator (`quelle/integration_locale.py` und `quelle/integration-zh-hant.json`), damit ein neuer Export sie erhält. Die Sprach- und Linkwechsel sowie der frühe Sprachstart werden hier mit `node --test test/*.test.cjs` geprüft.
+
+## Öffentliche Inhalte und Impressum
+
+`python -X utf8 website/enrich.py` aktualisiert die statischen Impressen, die gemeinsame Sprach-/Ankerbehandlung, strukturierte Suchmaschinendaten, Broschürenlinks und Sitemap. `website/legal.json` enthält die fünf geprüften Sprachfassungen. Der Websitebetreiber ist Hans Möhling, c/o Burja d.o.o., Slovenceva Ulica 15, 1000 Ljubljana, Slowenien (vom Betreiber am 06.12.2026 bestätigt). Hersteller und Websitebetreiber sind getrennt ausgewiesen. Diese Daten werden nicht als Garantie für eine bestimmte Suchmaschinenanzeige verstanden.
+
+Der interne Modulexport ruft `website/enrich.py --modules-only` auf, wenn dieser öffentliche Checkout das Ziel ist. Damit bleiben Betreiberangaben und strukturierte Daten auch nach einem neuen Export erhalten. `node --test test/*.test.cjs` prüft unter anderem die Sprachwechsel, Deep Links, Preisfreiheit, Downloadziele und das automatische Öffnen der Rechtsinformationen.
+
+Herstellerdaten: [taiwanesisches Unternehmensregister, 22965105](https://findbiz.nat.gov.tw/fts/company/22965105), [Herstellerprofil](https://www.jernyao.com/en/2-1503/a/Company-Profile.html) und [Werksanschrift](https://www.jernyao.com/en/contact.html). Das Registerdatum der juristischen Gesellschaft und die Markengeschichte ab 1993 werden nicht gleichgesetzt. Auftrags-MDs und private Prüfberichte gehören ausschließlich in die Projektablage, nicht in dieses Repository.

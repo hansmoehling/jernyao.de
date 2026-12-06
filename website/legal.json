@@ -1,0 +1,57 @@
+{
+  "de": {
+    "title": "Impressum",
+    "operator": "Websitebetreiber und redaktionell verantwortlich",
+    "country": "Slowenien",
+    "representation": "Exklusivvertretung von Jern Yao für Deutschland, Österreich und die Schweiz. Kontakt für Anfragen, Projektierung und Lieferantenkommunikation:",
+    "manufacturer": "Hersteller und Stammwerk · Unternehmensdaten für die Lieferantenanlage",
+    "registration": "Unified Business No. (Taiwan)",
+    "representative": "Vertretungsberechtigt: Alec Tsai (蔡念祖), Chairman",
+    "factoryWebsite": "Website des Herstellers",
+    "email": "E-Mail", "phone": "Telefon"
+  },
+  "en": {
+    "title": "Legal notice",
+    "operator": "Website operator and responsible editor",
+    "country": "Slovenia",
+    "representation": "Exclusive Jern Yao representative for Germany, Austria and Switzerland. Contact for enquiries, project engineering and supplier communication:",
+    "manufacturer": "Manufacturer and headquarters · Corporate details for vendor onboarding",
+    "registration": "Unified Business No. (Taiwan)",
+    "representative": "Authorised representative: Alec Tsai (蔡念祖), Chairman",
+    "factoryWebsite": "Manufacturer website",
+    "email": "Email", "phone": "Phone"
+  },
+  "it": {
+    "title": "Note legali",
+    "operator": "Gestore del sito e responsabile editoriale",
+    "country": "Slovenia",
+    "representation": "Rappresentante esclusivo di Jern Yao per Germania, Austria e Svizzera. Referente per richieste, progettazione e comunicazione con il fornitore:",
+    "manufacturer": "Costruttore e sede centrale · Dati societari per l’anagrafica fornitori",
+    "registration": "Unified Business No. (Taiwan)",
+    "representative": "Legale rappresentante: Alec Tsai (蔡念祖), Chairman",
+    "factoryWebsite": "Sito del costruttore",
+    "email": "E-mail", "phone": "Telefono"
+  },
+  "sl": {
+    "title": "Kolofon",
+    "operator": "Upravljavec spletnega mesta in odgovorni urednik",
+    "country": "Slovenija",
+    "representation": "Ekskluzivni zastopnik družbe Jern Yao za Nemčijo, Avstrijo in Švico. Kontakt za povpraševanja, projektiranje in komunikacijo z dobaviteljem:",
+    "manufacturer": "Proizvajalec in sedež podjetja · Podatki za vnos dobavitelja",
+    "registration": "Identifikacijska številka podjetja (Tajvan, Unified Business No.)",
+    "representative": "Zakoniti zastopnik: Alec Tsai (蔡念祖), predsednik upravnega odbora",
+    "factoryWebsite": "Spletna stran proizvajalca",
+    "email": "E-pošta", "phone": "Telefon"
+  },
+  "zh": {
+    "title": "法律聲明",
+    "operator": "網站經營者與內容負責人",
+    "country": "斯洛維尼亞",
+    "representation": "Jern Yao 於德國、奧地利及瑞士的獨家代理。詢價、專案規劃與供應商聯絡窗口：",
+    "manufacturer": "製造商與總廠 · 供應商建檔資料",
+    "registration": "統一編號（台灣）",
+    "representative": "代表人：蔡念祖（Alec Tsai），董事長",
+    "factoryWebsite": "製造商網站",
+    "email": "電子郵件", "phone": "電話"
+  }
+}

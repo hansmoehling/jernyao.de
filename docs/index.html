@@ -189,6 +189,130 @@
 <link rel="stylesheet" href="/assets/catalogue.css?v=20261206">
 <link rel="stylesheet" href="/assets/marketing.css?v=bf492bc726f1">
 <script defer src="/assets/factory-film.js?v=47ea2ecce686"></script>
+<script src="/assets/legal.js?v=dabb313e3b68" defer></script>
+<script id="jy-structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.jernyao.com/#organization",
+      "name": "Jern Yao Enterprises Co., Ltd.",
+      "alternateName": "正曜企業股份有限公司",
+      "url": "https://www.jernyao.com/",
+      "logo": "https://jernyao.de/assets/logo.png",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Taiwan Unified Business No.",
+        "value": "22965105"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 109, Shengli Rd., Rende Dist.",
+        "addressLocality": "Tainan City",
+        "postalCode": "71758",
+        "addressCountry": "TW"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://jernyao.de/#hans-moehling",
+      "name": "Hans Möhling",
+      "email": "info@jernyao.de",
+      "telephone": "+491711070010",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "c/o Burja d.o.o., Slovenceva Ulica 15",
+        "postalCode": "1000",
+        "addressLocality": "Ljubljana",
+        "addressCountry": "SI"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jernyao.de/#website",
+      "url": "https://jernyao.de/",
+      "name": "Jern Yao · Hans Möhling",
+      "publisher": {
+        "@id": "https://jernyao.de/#hans-moehling"
+      },
+      "inLanguage": [
+        "de",
+        "en",
+        "it",
+        "sl",
+        "zh-Hant"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jernyao.de/#page",
+      "url": "https://jernyao.de/",
+      "name": "Jern Yao im deutschen Sprachraum",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://jernyao.de/#website"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://jernyao.de/#factory-film",
+      "name": "Ein Blick ins Werk Tainan",
+      "description": "Einblicke in Konstruktion, Bearbeitung und Montage bei Jern Yao.",
+      "thumbnailUrl": "https://jernyao.de/assets/werksfilm-2026-poster.jpg",
+      "uploadDate": "2026-12-03",
+      "contentUrl": "https://jy-medien.ki-gutachter.workers.dev/werksfilm/2026-v1/de.mp4",
+      "inLanguage": "de"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jernyao.de/#machine-families",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "@id": "https://jernyao.de/bolzenpressen/#series",
+            "name": "Bolzenpressen · JBF",
+            "url": "https://jernyao.de/bolzenpressen/",
+            "category": "Bolzenpressen",
+            "manufacturer": {
+              "@id": "https://www.jernyao.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "@id": "https://jernyao.de/formteilpressen/#series",
+            "name": "Formteilpressen · JBP · JNP · JPF",
+            "url": "https://jernyao.de/formteilpressen/",
+            "category": "Formteilpressen",
+            "manufacturer": {
+              "@id": "https://www.jernyao.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "@id": "https://jernyao.de/mutternpressen/#series",
+            "name": "Mutternpressen · JNF · JNL · JNFP · JNFR",
+            "url": "https://jernyao.de/mutternpressen/",
+            "category": "Mutternpressen",
+            "manufacturer": {
+              "@id": "https://www.jernyao.com/#organization"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}</script>
 </head>
 <body>
 
@@ -240,15 +364,15 @@
         </thead>
         <tbody>
           <tr>
-            <td class="series">JBF<span class="sub">Bolt Formers</span></td>
+            <td class="series"><a href="/bolzenpressen/">JBF</a><span class="sub">Bolt Formers</span></td>
             <td>2&ndash;6</td><td>3&ndash;46 mm</td><td>M3&ndash;M36, Abschnittl&auml;nge bis 515 mm, Presskraft bis 880 t</td><td>bis 350 min<sup>&minus;1</sup></td>
           </tr>
           <tr>
-            <td class="series">JBP &middot; JNP &middot; JPF<span class="sub">Parts Formers</span></td>
+            <td class="series"><a href="/formteilpressen/">JBP &middot; JNP &middot; JPF</a><span class="sub">Parts Formers</span></td>
             <td>3&ndash;8</td><td>7&ndash;45 mm</td><td>Abschnittl&auml;nge bis 450 mm, Presskraft bis 930 t</td><td>bis 320 min<sup>&minus;1</sup></td>
           </tr>
           <tr>
-            <td class="series">JNF &middot; JNL &middot; JNFP &middot; JNFR<span class="sub">Nut Formers</span></td>
+            <td class="series"><a href="/mutternpressen/">JNF &middot; JNL &middot; JNFP &middot; JNFR</a><span class="sub">Nut Formers</span></td>
             <td>5&ndash;6</td><td>8&ndash;50 mm</td><td>M5&ndash;M33, Presskraft bis 1.100 t; auch Long-Stroke</td><td>bis 450 min<sup>&minus;1</sup></td>
           </tr>
         </tbody>
@@ -256,6 +380,7 @@
     </div>
     <div class="note">Spannweiten nach Werksangaben; verbindlich ist das Datenblatt des jeweiligen Modells. Datenbl&auml;tter auf Anfrage.</div>
     <p class="note catalogue-downloads"><a class="catalogue-preview" href="/katalog/" hreflang="de">Spezifikationskatalog ansehen</a><a href="/downloads/jern-yao-spezifikationen-2023-04-de.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="de">Deutsch (PDF)</a><a href="/downloads/jern-yao-specifiche-tecniche-2023-04-it.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="it">Italiano (PDF)</a><a class="catalogue-original" href="/downloads/jern-yao-specifications-2023-04-en-zh.pdf" target="_blank" rel="noopener" type="application/pdf">Original EN/中文 (PDF)</a></p>
+    <p class="note catalogue-downloads brochure-downloads"><span>Image- &amp; Technikbroschüre 2026</span><a href="/downloads/jern-yao-imagebroschuere-2026-de.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="de">Deutsch (PDF)</a><a href="/downloads/jern-yao-imagebroschuere-2026-en.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="en">English (PDF)</a><a href="/downloads/jern-yao-imagebroschuere-2026-it.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="it">Italiano (PDF)</a><a href="/downloads/jern-yao-imagebroschuere-2026-sl.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="sl">Slovenščina (PDF)</a></p>
   </div>
 </section>
 
@@ -384,8 +509,11 @@
   <div class="wrap legal">
     <details id="impressum">
       <summary>Impressum</summary>
-      <p>Hans M&ouml;hling &middot; Exklusivvertretung Jern Yao Enterprises Co., Ltd. f&uuml;r Deutschland, &Ouml;sterreich und die Schweiz.<br>
-      E-Mail: jernyao@techno.parts &middot; Telefon: +49 171 10 700 10</p>
+      <div class="legal-body">
+        <p><strong>Websitebetreiber und redaktionell verantwortlich</strong><br>Hans Möhling<br>c/o Burja d.o.o.<br>Slovenceva Ulica 15<br>1000 Ljubljana · Slowenien</p>
+        <p>Exklusivvertretung von Jern Yao für Deutschland, Österreich und die Schweiz. Kontakt für Anfragen, Projektierung und Lieferantenkommunikation:<br>E-Mail: <a href="mailto:info@jernyao.de">info@jernyao.de</a> · <a href="mailto:jernyao@techno.parts">jernyao@techno.parts</a><br>Telefon: <a href="tel:+491711070010">+49 171 10 700 10</a></p>
+        <p><strong>Hersteller und Stammwerk · Unternehmensdaten für die Lieferantenanlage</strong><br>Jern Yao Enterprises Co., Ltd. · 正曜企業股份有限公司<br>No. 109, Shengli Rd., Rende Dist., Tainan City 71758, Taiwan (R.O.C.)<br>Unified Business No. (Taiwan): 22965105<br>Vertretungsberechtigt: Alec Tsai (蔡念祖), Chairman<br>Website des Herstellers: <a href="https://www.jernyao.com/" target="_blank" rel="noopener">www.jernyao.com</a></p>
+      </div>
     </details>
     <details id="datenschutz">
       <summary>Datenschutz</summary>

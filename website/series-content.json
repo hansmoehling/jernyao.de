@@ -1,0 +1,162 @@
+{
+  "de": {
+    "common": {
+      "home": "Zur Website", "programme": "Das Programm", "catalogue": "Kataloge und Broschüren", "legal": "Impressum", "privacy": "Datenschutz", "languages": "Sprache", "navigation": "Seitennavigation", "skip": "Zum Inhalt", "range": "Das Spektrum im Konfigurator", "other": "Weitere Baureihen", "configure": "Maschinen vergleichen",
+      "limits": "Spannweiten und Höchstwerte der hinterlegten Modelle. Die Höchstwerte gelten nicht gleichzeitig für jede Maschine; Ausbringung und nutzbare Leistung hängen von Bauteil, Werkstoff und Verfahren ab. Maßgeblich ist das Datenblatt der gewählten Ausführung.",
+      "selection": "Die Bauteilbezeichnung allein legt die Maschinenfamilie nicht fest. Entscheidend sind Umformfolge, Werkzeugmaße, Presskraft, Transfer und Auswerferwege. Der Konfigurator liefert eine erste Auswahl; die konkrete Ausführung klären Hans Möhling und die Technologen in Tainan.",
+      "metrics": {"models": "Modelle im Konfigurator", "stations": "Umformstationen", "diameter": "Abschnitt-Ø", "length": "Abschnittlänge bis", "force": "Presskraft bis", "output": "Hubzahl bis", "knockout": "Matrizenauswerferweg bis", "size": "Katalog-Nenngrößen"}
+    },
+    "bolzenpressen": {
+      "short": "Bolzen- und Schraubenpressen", "title": "Bolzenpressen & Schraubenpressen M3–M36 · Jern Yao JBF", "heading": "Bolzen- und Schraubenpressen", "description": "123 Jern-Yao-JBF-Modelle: 2–6 Stationen, M3–M36, Abschnittlänge bis 515 mm und Presskraft bis 880 t. Baugrößen und Langhubvarianten vergleichen.",
+      "lede": "Die JBF-Baureihe deckt Schrauben- und Bolzenrohlinge von M3 bis M36 ab. Mit zwei bis sechs Stationen und abgestuften Hubvarianten reicht sie vom kurzen Normrohling bis zum langen Schaftteil. Auch ein Sonderteil kann hier technisch gut aufgehoben sein.", "cta": "JBF-Modelle im Konfigurator ansehen",
+      "sections": [
+        {"title": "Langer Schaft, passende Hubausführung", "paragraphs": ["Die Modellbezeichnung allein genügt bei langen Teilen nicht. Abschnittlänge, Matrizenlänge, Matrizenauswerferweg und Stempelweg müssen zusammenpassen. Im aktuellen Programm reichen die Abschnittlängen bis 515 mm; diesen Höchstwert erreichen JBF-55B4S und JBF-55B5S.", "Der Kennwertefilter grenzt die Auswahl anhand Ihrer Werkzeug- und Hubdaten ein. Für einen Rohling aus Maßen oder Normvorlage steht daneben die Bauteil- und Stadienauslegung zur Verfügung. Gewindewalzen ist ein nachgelagerter Arbeitsgang."]},
+        {"title": "Ausstattung nach Aufgabe", "paragraphs": ["Der Werkskatalog beschreibt einen kurbelwellengetriebenen S-CAM-Abschneidmechanismus. Servo- oder Lineardrahteinzug sowie motorische Einstellhilfen sind je nach Modell und Ausführung verfügbar; sie gehören nicht pauschal zur Ausstattung jedes JBF-Modells.", "Die JBF-13B4SE ist ein Beispiel für die neuere Ausführung mit auftragsbezogener Strom- und CO₂-Datenerfassung. Welche Funktionen, Schnittstellen und Werkzeugaufnahmen Ihr Projekt benötigt, wird für das konkrete Angebot festgelegt."]}
+      ]
+    },
+    "formteilpressen": {
+      "short": "Formteilpressen", "title": "Formteilpressen & Kaltfließpressen, 3–8 Stufen · Jern Yao JBP / JNP / JPF", "heading": "Formteilpressen für komplexe Rohlinge", "description": "96 Formteilpressen der Baureihen JBP, JNP und JPF: 3–8 Stationen, bis 930 t und bis 405 mm Matrizenauswerferweg. Geometrie, Transfer und Hub zusammen auslegen.",
+      "lede": "Stufenbolzen, Hülsen und andere komplexe Kaltfließpressteile verlangen eine passende Folge von Umformungen. JBP, JNP und JPF bieten dafür kurze und lange Hubausführungen mit drei bis acht Stationen. Die wirtschaftliche Lösung beginnt bei der Geometrie und ihrem Weg durch die Maschine.", "cta": "Alle Formteilpressen vergleichen",
+      "sections": [
+        {"title": "Hub und Transfer gemeinsam betrachten", "paragraphs": ["Das Programm reicht bis 930 t Presskraft und 450 mm Abschnittlänge. Der maximale Matrizenauswerferweg von 405 mm gehört zur JBP-36B6SXL. Für diese Ausführung nennt der Katalog bei Wendetransfer 180 mm: Der normale Auswerferweg ist keine Freigabe für dieselbe Teilelänge beim Wenden.", "Werkzeugtrennkante, Stempel- und Matrizenseite, Hohlräume und Exzentrizität bestimmen das Konzept. Im Konfigurator lassen sich Rohlinge schrittweise aufbauen; eine Zeichnung ergänzt die Angaben, wenn die Form darüber hinausgeht."]},
+        {"title": "Rüsten und Umsetzung", "paragraphs": ["Je nach Baureihe und Ausstattung unterstützen QTC-Schnellwechsel, außerhalb der Maschine voreinstellbare Werkzeuge und ein ausschwenkbares Transfergehäuse den Werkzeugwechsel. Getrennte Umform- und Schmierölkreisläufe schützen Lager und Führungen. Europäische Presskraftüberwachung kann projektspezifisch vorbereitet werden.", "Die Umstellung eines Drehteils auf Kaltumformung erfordert auch eine Betrachtung von Losgröße, Werkzeugaufwand und verbleibender Nacharbeit. Bei Entwicklung, Werkzeug- und Maschinenanpassungen sowie Umsetzung vor Ort im D-A-CH-Raum kann HERO Industrieservice die Vertretung ergänzend unterstützen."]}
+      ]
+    },
+    "mutternpressen": {
+      "short": "Mutternpressen", "title": "Mutternpressen M5–M33, bis 1.100 t · Jern Yao JNF / JNFR / JNFP", "heading": "Mutternpressen und Langhubvarianten", "description": "144 Jern-Yao-Mutternpressen im Konfigurator: 5–6 Stationen, Kataloggrößen M5–M33, Abschnitt-Ø 8–50 mm, bis 1.100 t und 450 Hübe pro Minute.",
+      "lede": "Fünf oder sechs Stationen für Stauchen, Napfen, Lochen und Kalibrieren: Die Mutternpressen JNF, JNFR und JNFP umfassen kompakte und lange Hubausführungen. Der erfasste Katalogbereich reicht von M5 bis M33; der Abschnittdurchmesser ist eine eigene Größe.", "cta": "Alle Mutternpressen vergleichen",
+      "sections": [
+        {"title": "Funktion vor Familienkürzel", "paragraphs": ["JNF, JNFR und JNFP unterscheiden sich in Werkzeugaufnahmen, Stempelwegen und Transferausführungen. Langhubvarianten führen im erfassten Modellprogramm unter anderem den Zusatz SL oder SXL; ältere Übersichten verwenden auch JNL als Baureihenbezeichnung.", "Vergleichen Sie deshalb die konkreten Werkzeug- und Auswerferdaten. Ein Abschnitt-Ø von 50 mm bedeutet nicht automatisch eine Nenngröße M50. Die größten hier hinterlegten Mutternmodelle sind mit M33 ausgewiesen."]},
+        {"title": "Auch jenseits der Standardmutter", "paragraphs": ["Ein kurzer Hohlrohling oder ein anderes Sonderteil kann auf einer Mutternpresse sinnvoll gefertigt werden, wenn Geometrie, Materialfluss, Auswerfung und Transfer dazu passen. Umgekehrt kann eine besondere Mutter eine Formteilpresse erfordern.", "Eine fünfstufige Folge kann auf einer Fünfstationen-Mutternpresse optimal sein; eine zusätzliche Reservestation ist nicht grundsätzlich nötig. Die Hubzahl bis 450 min⁻¹ und die Presskraft bis 1.100 t sind unterschiedliche Grenzwerte des Programms, keine gemeinsame Zusage für ein einzelnes Modell."]}
+      ]
+    }
+  },
+  "en": {
+    "common": {
+      "home": "Main website", "programme": "The range", "catalogue": "Catalogues and brochures", "legal": "Legal notice", "privacy": "Privacy", "languages": "Language", "navigation": "Page navigation", "skip": "Skip to content", "range": "The range in the configurator", "other": "Other machine families", "configure": "Compare machines",
+      "limits": "Ranges and maximum values of the listed models. Maximum values do not apply simultaneously to every machine. Output and usable capacity depend on the part, material and process. The datasheet for the selected configuration is decisive.",
+      "selection": "The part name alone does not determine the machine family. Forming sequence, tool dimensions, force, transfer and knockout strokes govern the choice. The configurator provides an initial shortlist; Hans Möhling and the technologists in Tainan clarify the final configuration.",
+      "metrics": {"models": "Models in the configurator", "stations": "Forming stations", "diameter": "Cut-off diameter", "length": "Cut-off length up to", "force": "Forming force up to", "output": "Speed up to", "knockout": "Die knockout stroke up to", "size": "Nominal catalogue sizes"}
+    },
+    "bolzenpressen": {
+      "short": "Bolt and screw formers", "title": "Bolt & screw formers M3–M36 · Jern Yao JBF", "heading": "Bolt and screw formers", "description": "123 Jern Yao JBF models: 2–6 stations, M3–M36, cut-off lengths up to 515 mm and forming force up to 880 t. Compare sizes and long-stroke versions.",
+      "lede": "The JBF family covers bolt and screw blanks from M3 to M36. Two to six stations and a range of stroke lengths support everything from short standard blanks to long shank parts. A special part may also be a good technical fit for a JBF.", "cta": "View JBF models in the configurator",
+      "sections": [
+        {"title": "Matching the stroke to a long shank", "paragraphs": ["For long parts, the model designation alone is insufficient. Cut-off length, die length, die knockout stroke and punch stroke must work together. The current range reaches a cut-off length of 515 mm on the JBF-55B4S and JBF-55B5S.", "The specification filter narrows the selection using your tool and stroke requirements. Alternatively, the part and forming-sequence workflow starts from dimensions or a standard part template. Thread rolling remains a secondary operation."]},
+        {"title": "Equipment to suit the job", "paragraphs": ["The factory catalogue describes a crankshaft-driven S-CAM cut-off mechanism. Servo or linear wire feeding and motorized adjustment aids are available depending on model and configuration; they are not standard equipment on every JBF.", "The JBF-13B4SE illustrates the newer configuration with job-related electricity and CO₂ data recording. The functions, interfaces and tool mountings required for your project are specified in the individual quotation."]}
+      ]
+    },
+    "formteilpressen": {
+      "short": "Parts formers", "title": "Parts formers for cold extrusion, 3–8 stations · Jern Yao JBP / JNP / JPF", "heading": "Parts formers for complex blanks", "description": "96 JBP, JNP and JPF parts formers: 3–8 stations, up to 930 t and up to 405 mm die knockout stroke. Match geometry, transfer and stroke requirements.",
+      "lede": "Stepped pins, sleeves and other complex cold-extruded parts need a suitable forming sequence. JBP, JNP and JPF offer short- and long-stroke configurations with three to eight stations. A sound production concept starts with the geometry and its passage through the machine.", "cta": "Compare all parts formers",
+      "sections": [
+        {"title": "Consider stroke and transfer together", "paragraphs": ["The range extends to 930 t forming force and 450 mm cut-off length. The maximum die knockout stroke of 405 mm belongs to the JBP-36B6SXL. For rotational transfer, its catalogue limit is 180 mm: the normal knockout stroke does not permit the same part length when turning the part.", "The tool parting plane, punch-side and die-side geometry, cavities and eccentricity determine the concept. Blanks can be built step by step in the configurator; a drawing adds detail where the geometry requires it."]},
+        {"title": "Changeovers and implementation", "paragraphs": ["Depending on family and equipment, QTC quick change, tools preset outside the machine and a swing-out transfer housing assist tool changes. Separate forming-oil and lubrication circuits protect bearings and guides. Preparation for European press-force monitoring can be specified for the project.", "Converting a turned part to cold forming also requires consideration of batch size, tooling effort and remaining finishing operations. HERO Industrieservice can provide additional support for development, tool and machine adaptations, and implementation on site in Germany, Austria and Switzerland."]}
+      ]
+    },
+    "mutternpressen": {
+      "short": "Nut formers", "title": "Nut formers M5–M33, up to 1,100 t · Jern Yao JNF / JNFR / JNFP", "heading": "Nut formers and long-stroke versions", "description": "144 Jern Yao nut formers in the configurator: 5–6 stations, nominal catalogue sizes M5–M33, 8–50 mm cut-off diameter, up to 1,100 t and 450 strokes per minute.",
+      "lede": "Five or six stations for upsetting, cupping, piercing and sizing: JNF, JNFR and JNFP nut formers include compact and long-stroke versions. Nominal sizes in the recorded catalogue range from M5 to M33; cut-off diameter is a separate specification.", "cta": "Compare all nut formers",
+      "sections": [
+        {"title": "Check the function, not just the prefix", "paragraphs": ["JNF, JNFR and JNFP differ in tool mountings, punch strokes and transfer configurations. Long-stroke models in the recorded range use suffixes including SL and SXL; older overviews also use the JNL family designation.", "Compare the actual tool and knockout dimensions. A 50 mm cut-off diameter does not mean a nominal M50 nut. The largest nut models recorded here specify M33."]},
+        {"title": "Beyond the standard nut", "paragraphs": ["A short hollow blank or another special part may suit a nut former if geometry, material flow, ejection and transfer allow it. Conversely, an unusual nut may need a parts former.", "A five-stage sequence can be an ideal match for a five-station nut former; a spare station is not always necessary. The maximum speed of 450 min⁻¹ and maximum forming force of 1,100 t describe different limits within the range, not a combined capability of one model."]}
+      ]
+    }
+  },
+  "it": {
+    "common": {
+      "home": "Sito principale", "programme": "La gamma", "catalogue": "Cataloghi e brochure", "legal": "Note legali", "privacy": "Privacy", "languages": "Lingua", "navigation": "Navigazione della pagina", "skip": "Vai al contenuto", "range": "La gamma nel configuratore", "other": "Altre famiglie di macchine", "configure": "Confronta le macchine",
+      "limits": "Intervalli e valori massimi dei modelli presenti. I valori massimi non si applicano contemporaneamente a ogni macchina. Cadenza e capacità utilizzabile dipendono da pezzo, materiale e processo. Fa fede la scheda tecnica della configurazione scelta.",
+      "selection": "Il nome del pezzo non determina da solo la famiglia di macchina. Contano sequenza di stampaggio, dimensioni degli utensili, forza, trasferimento e corse degli estrattori. Il configuratore fornisce una prima selezione; Hans Möhling e i tecnologi di Tainan definiscono la configurazione concreta.",
+      "metrics": {"models": "Modelli nel configuratore", "stations": "Stazioni di stampaggio", "diameter": "Diametro di taglio", "length": "Lunghezza di taglio fino a", "force": "Forza di stampaggio fino a", "output": "Cadenza fino a", "knockout": "Corsa estrattore matrice fino a", "size": "Misure nominali a catalogo"}
+    },
+    "bolzenpressen": {
+      "short": "Presse per viti e bulloni", "title": "Presse per viti e bulloni M3–M36 · Jern Yao JBF", "heading": "Presse per viti e bulloni", "description": "123 modelli Jern Yao JBF: 2–6 stazioni, M3–M36, lunghezza di taglio fino a 515 mm e forza fino a 880 t. Confronta taglie e versioni a corsa lunga.",
+      "lede": "La serie JBF copre i grezzi per viti e bulloni da M3 a M36. Da due a sei stazioni e diverse corse permettono di passare dal grezzo standard corto al pezzo a gambo lungo. Anche un particolare speciale può trovare nella JBF una soluzione tecnicamente adatta.", "cta": "Visualizza i modelli JBF",
+      "sections": [
+        {"title": "La corsa adatta al gambo lungo", "paragraphs": ["Per i pezzi lunghi non basta la sigla del modello. Lunghezza di taglio, lunghezza della matrice, corsa dell’estrattore matrice e corsa lato punzone devono essere compatibili. La gamma attuale raggiunge 515 mm di lunghezza di taglio con JBF-55B4S e JBF-55B5S.", "Il filtro per caratteristiche restringe la scelta in base agli utensili e alle corse richieste. In alternativa, il percorso di configurazione del pezzo e delle fasi parte da dimensioni o da una norma. La rullatura del filetto resta una lavorazione successiva."]},
+        {"title": "Dotazioni secondo il lavoro", "paragraphs": ["Il catalogo del costruttore descrive un meccanismo di taglio S-CAM azionato dall’albero a gomiti. Alimentazione del filo servoassistita o lineare e regolazioni motorizzate sono disponibili secondo modello e allestimento; non sono di serie su ogni JBF.", "La JBF-13B4SE è un esempio della nuova configurazione con registrazione dei consumi elettrici e dei dati CO₂ per commessa. Funzioni, interfacce e attacchi utensile necessari al progetto vengono definiti nella singola offerta."]}
+      ]
+    },
+    "formteilpressen": {
+      "short": "Presse per particolari", "title": "Presse per particolari ed estrusione a freddo, 3–8 stazioni · Jern Yao", "heading": "Presse per grezzi complessi", "description": "96 presse JBP, JNP e JPF: 3–8 stazioni, fino a 930 t e 405 mm di corsa estrattore matrice. Geometria, trasferimento e corse vanno valutati insieme.",
+      "lede": "Perni a gradini, boccole e altri particolari complessi estrusi a freddo richiedono una sequenza di stampaggio adeguata. JBP, JNP e JPF offrono versioni a corsa corta e lunga con tre–otto stazioni. Il progetto produttivo parte dalla geometria e dal suo percorso nella macchina.", "cta": "Confronta tutte le presse per particolari",
+      "sections": [
+        {"title": "Corsa e trasferimento, insieme", "paragraphs": ["La gamma arriva a 930 t di forza e 450 mm di lunghezza di taglio. La corsa massima dell’estrattore matrice di 405 mm appartiene alla JBP-36B6SXL. Per il trasferimento con ribaltamento, il catalogo indica 180 mm: la corsa normale non consente la stessa lunghezza del pezzo durante il ribaltamento.", "Piano di separazione degli utensili, geometria lato punzone e lato matrice, cavità ed eccentricità determinano il ciclo. Nel configuratore il grezzo si costruisce passo per passo; un disegno completa i dati quando la forma lo richiede."]},
+        {"title": "Attrezzaggio e realizzazione", "paragraphs": ["Secondo serie e dotazione, cambio rapido QTC, utensili preregolati fuori macchina e gruppo transfer apribile facilitano i cambi di produzione. Circuiti separati per olio di stampaggio e lubrificazione proteggono cuscinetti e guide. La predisposizione per il monitoraggio europeo della forza può essere definita per il progetto.", "Passare da tornitura a stampaggio a freddo richiede anche di valutare lotti, attrezzature e lavorazioni di finitura residue. HERO Industrieservice può affiancare la rappresentanza nello sviluppo, nell’adattamento di utensili e macchine e nella realizzazione in loco in Germania, Austria e Svizzera."]}
+      ]
+    },
+    "mutternpressen": {
+      "short": "Presse per dadi", "title": "Presse per dadi M5–M33, fino a 1.100 t · Jern Yao JNF / JNFR / JNFP", "heading": "Presse per dadi e versioni a corsa lunga", "description": "144 presse per dadi Jern Yao nel configuratore: 5–6 stazioni, misure M5–M33, diametro di taglio 8–50 mm, fino a 1.100 t e 450 colpi al minuto.",
+      "lede": "Cinque o sei stazioni per ricalcatura, formazione della cavità, punzonatura e calibratura: JNF, JNFR e JNFP comprendono versioni compatte e a corsa lunga. Le misure nominali del catalogo acquisito vanno da M5 a M33; il diametro di taglio è una specifica distinta.", "cta": "Confronta tutte le presse per dadi",
+      "sections": [
+        {"title": "La funzione prima della sigla", "paragraphs": ["JNF, JNFR e JNFP differiscono per attacchi utensile, corse lato punzone e sistemi di trasferimento. Nel programma acquisito, le versioni a corsa lunga impiegano anche i suffissi SL e SXL; i prospetti meno recenti utilizzano inoltre la denominazione JNL.", "Occorre confrontare le dimensioni effettive degli utensili e le corse degli estrattori. Un diametro di taglio di 50 mm non corrisponde automaticamente a un dado M50. I modelli più grandi qui presenti indicano M33."]},
+        {"title": "Oltre il dado standard", "paragraphs": ["Un grezzo cavo corto o un altro particolare speciale può essere adatto a una pressa per dadi se geometria, flusso del materiale, espulsione e trasferimento lo permettono. Viceversa, un dado particolare può richiedere una pressa per particolari.", "Un ciclo di cinque fasi può essere ottimale su cinque stazioni, senza una stazione di riserva obbligatoria. I massimi di 450 min⁻¹ e 1.100 t appartengono a limiti diversi della gamma: non sono una prestazione combinata di un singolo modello."]}
+      ]
+    }
+  },
+  "sl": {
+    "common": {
+      "home": "Glavna stran", "programme": "Program", "catalogue": "Katalogi in brošure", "legal": "Kolofon", "privacy": "Zasebnost", "languages": "Jezik", "navigation": "Navigacija po strani", "skip": "Preskoči na vsebino", "range": "Razpon v konfiguratorju", "other": "Druge družine strojev", "configure": "Primerjajte stroje",
+      "limits": "Razponi in največje vrednosti vnesenih modelov. Največje vrednosti ne veljajo hkrati za vsak stroj. Hitrost in uporabna zmogljivost sta odvisni od izdelka, materiala in postopka. Merodajen je tehnični list izbrane izvedbe.",
+      "selection": "Ime izdelka samo po sebi ne določa družine stroja. Odločilni so zaporedje preoblikovanja, mere orodij, sila, prenos in hodi izmetal. Konfigurator poda začetni izbor; konkretno izvedbo uskladijo Hans Möhling in tehnologi v Tainanu.",
+      "metrics": {"models": "Modeli v konfiguratorju", "stations": "Preoblikovalne postaje", "diameter": "Premer odrezka", "length": "Dolžina odrezka do", "force": "Stiskalna sila do", "output": "Število hodov do", "knockout": "Hod izmetala matrice do", "size": "Nazivne mere v katalogu"}
+    },
+    "bolzenpressen": {
+      "short": "Stiskalnice za vijake in sornike", "title": "Stiskalnice za vijake in sornike M3–M36 · Jern Yao JBF", "heading": "Stiskalnice za vijake in sornike", "description": "123 modeli Jern Yao JBF: 2–6 postaj, M3–M36, dolžina odrezka do 515 mm in sila do 880 t. Primerjava velikosti in dolgohodnih izvedb.",
+      "lede": "Družina JBF pokriva surovce za vijake in sornike od M3 do M36. Dve do šest postaj in različni hodi omogočajo izdelavo kratkih standardnih surovcev ter delov z dolgim steblom. Tudi poseben izdelek je lahko tehnično primeren za JBF.", "cta": "Oglejte si modele JBF v konfiguratorju",
+      "sections": [
+        {"title": "Ustrezen hod za dolgo steblo", "paragraphs": ["Pri dolgih izdelkih oznaka modela ne zadošča. Dolžina odrezka, dolžina matrice, hod izmetala matrice in hod na strani pestiča morajo biti usklajeni. Sedanja ponudba dosega dolžino odrezka 515 mm pri modelih JBF-55B4S in JBF-55B5S.", "Filter tehničnih podatkov zoži izbor glede na orodja in zahtevane hode. Druga možnost je izračun izdelka in zaporedja preoblikovanja iz mer ali standardne predloge. Valjanje navoja je naknadni postopek."]},
+        {"title": "Oprema glede na nalogo", "paragraphs": ["Tovarniški katalog opisuje odrezni mehanizem S-CAM s pogonom prek ročične gredi. Servo ali linearno podajanje žice ter motorne nastavitve so na voljo glede na model in izvedbo; niso serijska oprema vsakega modela JBF.", "JBF-13B4SE je primer novejše izvedbe z beleženjem porabe elektrike in podatkov CO₂ po delovnem nalogu. Potrebne funkcije, vmesniki in vpetja orodij se določijo za konkretno ponudbo."]}
+      ]
+    },
+    "formteilpressen": {
+      "short": "Stiskalnice za oblikovne dele", "title": "Stiskalnice za oblikovne dele, 3–8 postaj · Jern Yao JBP / JNP / JPF", "heading": "Stiskalnice za zahtevne surovce", "description": "96 stiskalnic JBP, JNP in JPF: 3–8 postaj, do 930 t in do 405 mm hoda izmetala matrice. Uskladite geometrijo, prenos in hode.",
+      "lede": "Stopničasti sorniki, puše in drugi zahtevni hladno iztiskani deli potrebujejo ustrezno zaporedje preoblikovanja. JBP, JNP in JPF ponujajo kratkohodne in dolgohodne izvedbe s tremi do osmimi postajami. Zasnova postopka izhaja iz geometrije in prehoda izdelka skozi stroj.", "cta": "Primerjajte vse stiskalnice za oblikovne dele",
+      "sections": [
+        {"title": "Hod in prenos obravnavajte skupaj", "paragraphs": ["Program sega do 930 t stiskalne sile in 450 mm dolžine odrezka. Največji hod izmetala matrice, 405 mm, ima JBP-36B6SXL. Za prenos z obračanjem katalog pri tem modelu določa 180 mm: običajni hod ne omogoča enake dolžine izdelka pri obračanju.", "Delilna ravnina orodja, geometrija na strani pestiča in matrice, votline ter ekscentričnost določajo zasnovo postopka. V konfiguratorju surovec sestavljate po korakih; risba dopolni podatke, kadar oblika to zahteva."]},
+        {"title": "Menjava orodij in izvedba", "paragraphs": ["Odvisno od družine in opreme menjavo orodij olajšajo sistem QTC, prednastavitev orodij zunaj stroja in odpiranje ohišja transferja. Ločena kroga preoblikovalnega in mazalnega olja ščitita ležaje in vodila. Pripravo za evropski nadzor stiskalne sile je mogoče dogovoriti za posamezen projekt.", "Prehod s struženja na hladno preoblikovanje zahteva tudi presojo velikosti serije, potrebnih orodij in preostalih končnih obdelav. HERO Industrieservice lahko zastopstvu dodatno pomaga pri razvoju, prilagoditvah orodij in strojev ter izvedbi na lokaciji v Nemčiji, Avstriji in Švici."]}
+      ]
+    },
+    "mutternpressen": {
+      "short": "Stiskalnice za matice", "title": "Stiskalnice za matice M5–M33, do 1.100 t · Jern Yao JNF / JNFR / JNFP", "heading": "Stiskalnice za matice in dolgohodne izvedbe", "description": "144 stiskalnice za matice Jern Yao v konfiguratorju: 5–6 postaj, mere M5–M33, premer odrezka 8–50 mm, do 1.100 t in 450 hodov na minuto.",
+      "lede": "Pet ali šest postaj za nakrčevanje, oblikovanje votline, prebijanje in kalibriranje: JNF, JNFR in JNFP vključujejo kompaktne in dolgohodne izvedbe. Nazivne mere v vnesenem katalogu segajo od M5 do M33; premer odrezka je ločen podatek.", "cta": "Primerjajte vse stiskalnice za matice",
+      "sections": [
+        {"title": "Funkcija pred oznako družine", "paragraphs": ["JNF, JNFR in JNFP se razlikujejo po vpetjih orodij, hodih na strani pestiča in izvedbah prenosa. Dolgohodni modeli v vnesenem programu med drugim uporabljajo dodatka SL in SXL; starejši pregledi uporabljajo tudi oznako družine JNL.", "Primerjajte dejanske mere orodij in hode izmetal. Premer odrezka 50 mm ne pomeni samodejno matice M50. Največji tukaj vneseni modeli za matice navajajo M33."]},
+        {"title": "Tudi za nestandardne izdelke", "paragraphs": ["Kratek votel surovec ali drug poseben izdelek je lahko primeren za stiskalnico za matice, če to dopuščajo geometrija, tok materiala, izmet in prenos. Po drugi strani lahko posebna matica zahteva stiskalnico za oblikovne dele.", "Petstopenjsko zaporedje je lahko optimalno na petpostajni stiskalnici za matice; rezervna postaja ni vedno potrebna. Največja hitrost 450 min⁻¹ in največja sila 1.100 t sta različni meji programa, ne skupna zmogljivost posameznega modela."]}
+      ]
+    }
+  },
+  "zh": {
+    "common": {
+      "home": "主網站", "programme": "產品系列", "catalogue": "規格與技術型錄", "legal": "法律聲明", "privacy": "隱私政策", "languages": "語言", "navigation": "頁面導覽", "skip": "跳至內容", "range": "選型工具涵蓋範圍", "other": "其他機種", "configure": "比較機型",
+      "limits": "以上為已收錄機型的範圍與最大值，並非每台機台均可同時達到所有上限。實際產能與可用能力取決於零件、材料及製程，應以所選機型與配備的正式規格表為準。",
+      "selection": "零件名稱本身不決定適用機種。成形順序、模具尺寸、成形力、移送方式及頂出行程才是選型依據。選型工具提供初步候選；具體配置由 Hans Möhling 與台南技術團隊共同確認。",
+      "metrics": {"models": "已收錄機型", "stations": "成形模數", "diameter": "切斷直徑", "length": "最大切斷長度", "force": "最大成形力", "output": "最高沖次", "knockout": "最大母模頂出行程", "size": "型錄標稱規格"}
+    },
+    "bolzenpressen": {
+      "short": "螺栓與螺絲成形機", "title": "M3–M36 螺栓與螺絲成形機 · 正曜 Jern Yao JBF", "heading": "螺栓與螺絲成形機", "description": "123 款正曜 JBF 機型：2–6 模、M3–M36、切斷長度最高 515 mm、成形力最高 880 t。比較不同機型尺寸與長行程配置。",
+      "lede": "JBF 系列涵蓋 M3 至 M36 的螺栓與螺絲毛胚。二至六模搭配不同行程，從短標準件毛胚到長桿零件均有相應配置。特殊零件也可能適合以 JBF 生產，仍須依實際製程判斷。", "cta": "在選型工具中查看 JBF 機型",
+      "sections": [
+        {"title": "長桿零件需要匹配的行程", "paragraphs": ["選擇長件用機台時，不能只看型號。切斷長度、母模長度、母模頂出行程與沖模側行程必須互相配合。目前收錄機型中，JBF-55B4S 與 JBF-55B5S 的切斷長度上限為 515 mm。", "規格篩選可依既有模具與行程需求縮小選擇範圍；也可從尺寸或標準件範本進入零件與成形工序計算。螺紋滾製屬於後續加工。"]},
+        {"title": "依製程選擇配備", "paragraphs": ["原廠型錄介紹由曲軸驅動的 S-CAM 切斷機構。伺服或線性送料、電動調整等功能依機型與配置提供，並非每款 JBF 的標準配備。", "JBF-13B4SE 是較新配置的例子，可按工單記錄用電及 CO₂ 資料。專案所需的功能、介面與模具安裝尺寸，應於個別報價中確認。"]}
+      ]
+    },
+    "formteilpressen": {
+      "short": "零件成形機", "title": "3–8 模零件成形與冷擠製設備 · 正曜 Jern Yao JBP / JNP / JPF", "heading": "複雜毛胚用零件成形機", "description": "96 款 JBP、JNP 與 JPF 零件成形機：3–8 模、成形力最高 930 t、母模頂出行程最高 405 mm。幾何形狀、移送方式與行程應一併評估。",
+      "lede": "階梯銷、套筒及其他複雜冷擠製零件，需要合適的成形順序。JBP、JNP 與 JPF 提供三至八模的短行程及長行程配置。製程規劃應從零件幾何與其在機台中的移送路徑開始。", "cta": "比較全部零件成形機",
+      "sections": [
+        {"title": "行程與移送方式一併評估", "paragraphs": ["系列範圍最高達 930 t 成形力及 450 mm 切斷長度。405 mm 最大母模頂出行程對應 JBP-36B6SXL；該機型型錄所列翻轉移送限制為 180 mm。一般頂出行程不可直接視為翻轉時容許的相同零件長度。", "模具分模位置、沖模側與母模側幾何、內孔及偏心量共同決定製程。可在選型工具中逐步建立毛胚；超出可描述範圍時，再以圖面補充細節。"]},
+        {"title": "換模與現場實施", "paragraphs": ["依機種及配備，可使用 QTC 快速換模、機外預調模具與可翻開的移送機構外殼。成形油與機械潤滑油採獨立迴路，以保護軸承與導軌。歐洲成形力監控系統的介面可依專案需求預留。", "由車削改為冷鍛，也須評估批量、模具投入及剩餘後加工。針對德國、奧地利與瑞士的開發、模具與機台調整及現場實施，HERO Industrieservice 可提供額外協助。"]}
+      ]
+    },
+    "mutternpressen": {
+      "short": "螺帽成形機", "title": "M5–M33 螺帽成形機，最高 1,100 t · 正曜 JNF / JNFR / JNFP", "heading": "螺帽成形機與長行程配置", "description": "選型工具收錄 144 款正曜螺帽成形機：5–6 模、標稱 M5–M33、切斷直徑 8–50 mm、最高 1,100 t 與每分鐘 450 沖次。",
+      "lede": "五模或六模，可安排鐓粗、凹穴成形、沖孔與校正工序。JNF、JNFR 與 JNFP 包含緊湊型及長行程配置。已收錄型錄的標稱尺寸為 M5 至 M33；切斷直徑則是另一項規格。", "cta": "比較全部螺帽成形機",
+      "sections": [
+        {"title": "以功能判斷，不只看系列名稱", "paragraphs": ["JNF、JNFR 與 JNFP 的模具安裝尺寸、沖模側行程及移送配置有所不同。收錄機型中的長行程配置包括 SL、SXL 等尾碼；較早期產品介紹亦使用 JNL 系列名稱。", "應比較實際模具尺寸與頂出行程。50 mm 切斷直徑不等於可製作 M50 螺帽；此處收錄的最大螺帽機型標稱規格為 M33。"]},
+        {"title": "應用不只限於標準螺帽", "paragraphs": ["若幾何、材料流動、頂出及移送條件合適，短中空毛胚或其他特殊零件也可能適合使用螺帽機。反之，特殊螺帽也可能需要零件成形機。", "五道工序可與五模螺帽機充分匹配，未必需要額外預留一模。最高 450 min⁻¹ 沖次與最高 1,100 t 成形力是不同機型的上限，並非單一機型可同時具備的能力。"]}
+      ]
+    }
+  }
+}
