@@ -1,0 +1,74 @@
+/* Technical reading: restrained typography, shared with the landing-page links. */
+.technical-reading-all{margin:22px 0 0;font-size:14px}
+.technical-page .editorial-motto{font:italic 22px/1.5 'EB Garamond',Georgia,serif;color:var(--mid)}
+.technical-page .topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 36px;margin:12px 0 48px}
+.technical-page .topic-card{min-width:0;border-bottom:1px solid var(--hair);padding-bottom:26px}
+.technical-page .topic-image{display:flex;height:220px;background:#fff;margin-bottom:20px;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--hair)}
+.technical-page .topic-image img{display:block;width:100%;height:100%;object-fit:contain}
+.technical-page .topic-card .eyebrow{font-size:10px;letter-spacing:.08em}
+.technical-page .topic-card h2{font-size:28px;margin-bottom:12px}
+.technical-page .topic-card h2 a{text-decoration:none}
+.technical-page .topic-card p:not(.eyebrow){color:var(--mid);font-size:14px;line-height:1.6}
+.technical-page .topic-read{font-size:13px;text-decoration:none}
+@media(max-width:680px){.technical-page .topic-grid{grid-template-columns:1fr;gap:26px}.technical-page .topic-image{height:auto;min-height:120px}.technical-page .topic-image img{height:auto;max-height:250px}}
+.technical-reading{margin-top:38px;padding-top:27px;border-top:1px solid var(--hair,#dfdfd8)}
+.technical-reading>h3{margin:0 0 17px;font:500 27px/1.2 'EB Garamond',Georgia,serif;color:var(--navy,#0b3390)}
+.technical-reading-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 42px;margin:0;padding:0;list-style:none}
+.technical-reading-list>li{min-width:0;margin:0;padding:0;list-style:none}
+.technical-reading-list>li::before{content:none}
+.technical-reading-list a{font:500 21px/1.25 'EB Garamond',Georgia,serif;color:var(--navy,#0b3390);text-decoration:none;text-underline-offset:4px;overflow-wrap:break-word}
+.technical-reading-list a:hover{text-decoration:underline}
+.technical-reading-list a:focus-visible{outline:2px solid var(--accent,#d86626);outline-offset:5px}
+.technical-reading-list p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--mid,#555b68);max-width:60ch}
+
+.technical-page{--paper:#faf9f5;--ink:#171b24;--mid:#555b68;--navy:#0b3390;--hair:#dfdfd8;--accent:#d86626;margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 Inter,system-ui,sans-serif;color-scheme:light}
+.technical-page *{box-sizing:border-box}
+.technical-page a{color:var(--navy);text-underline-offset:4px}
+.technical-page a:hover{text-decoration-thickness:2px}
+.technical-page a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.technical-page .skip-link{position:absolute;top:-100px;left:24px;padding:10px;background:var(--paper);z-index:2}
+.technical-page .skip-link:focus{top:12px}
+.technical-page .article-mast,.technical-page .technical-article,.technical-page .article-footer{width:min(980px,calc(100% - 48px));margin-inline:auto}
+.technical-page .article-mast{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:25px;border-bottom:1px solid var(--hair)}
+.technical-page .brand img{display:block;width:130px;height:auto}
+.technical-page .languages{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.technical-page .languages a{padding:4px 8px;font-size:12px;color:var(--mid);border:1px solid transparent;border-radius:3px;text-decoration:none}
+.technical-page .languages a[aria-current=page]{border-color:var(--navy);color:var(--navy)}
+.technical-page .breadcrumb{padding-top:25px;font-size:13px;color:var(--mid);overflow-wrap:anywhere}
+.technical-page .breadcrumb a{text-decoration:none}
+.technical-page .article-intro{max-width:850px;padding:42px 0 22px}
+.technical-page .eyebrow{margin:0 0 14px;color:var(--mid);font-size:12px;font-weight:500;letter-spacing:.15em}
+.technical-page h1,.technical-page h2,.technical-page h3{font-family:'EB Garamond',Georgia,serif;font-weight:500;line-height:1.15;color:var(--navy);text-wrap:balance;overflow-wrap:break-word}
+.technical-page h1{font-size:clamp(34px,5.3vw,54px);margin:0;max-width:23ch}
+.technical-page h2{font-size:30px;margin:0 0 18px}
+.technical-page h3{font-size:24px;margin:26px 0 12px}
+.technical-page .rule{width:53px;height:2px;background:var(--accent);margin:25px 0}
+.technical-page .lede{font-size:18px;line-height:1.7;margin:0 0 20px;max-width:73ch}
+.technical-page .article-section{max-width:78ch;margin:0;padding:28px 0 5px}
+.technical-page .article-section p{margin:0 0 18px}
+.technical-page .source-ref{font-size:.68em;white-space:nowrap;line-height:0}
+.technical-page .source-ref a{text-decoration:none}
+.technical-page .article-sources li{scroll-margin-top:24px}
+.technical-page ul,.technical-page ol{padding-left:1.3em}
+.technical-page li{margin-bottom:10px}
+.technical-page .article-figure{margin:30px 0 24px;padding:18px;background:#fff;border:1px solid var(--hair)}
+.technical-page .article-figure img,.technical-page .article-figure svg{display:block;max-width:100%;height:auto;margin-inline:auto}
+.technical-page .article-figure figcaption{margin-top:13px;font-size:12px;line-height:1.6;color:var(--mid)}
+.technical-page .article-note{margin:24px 0;padding:3px 0 3px 20px;border-left:2px solid var(--accent);font-size:14px;color:var(--mid);max-width:82ch}
+.technical-page .article-note p{margin:0 0 9px}
+.technical-page .article-note p:last-child{margin-bottom:0}
+.technical-page .article-action{margin:35px 0;padding:24px 0;border-block:1px solid var(--hair);max-width:82ch}
+.technical-page .article-action h2{font-size:26px}
+.technical-page .article-action p{margin:0 0 15px;font-size:15px}
+.technical-page .button{display:inline-block;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:3px;font-size:14px;font-weight:500;padding:10px 18px;text-decoration:none;max-width:100%}
+.technical-page .button:hover{background:#17449d}
+.technical-page .article-sources{padding:10px 0 24px;max-width:88ch;font-size:12px;line-height:1.65;color:var(--mid);overflow-wrap:anywhere}
+.technical-page .article-sources h2{font-size:23px}
+.technical-page .article-sources li{margin-bottom:9px}
+.technical-page .article-related{display:flex;flex-wrap:wrap;gap:10px 25px;padding:22px 0 30px;border-top:1px solid var(--hair);font-size:14px}
+.technical-page .article-related a{text-decoration:none}
+.technical-page .article-footer{display:flex;gap:12px 25px;flex-wrap:wrap;border-top:1px solid var(--hair);padding:24px 0 36px;font-size:12px}
+.technical-page .article-footer a{color:var(--mid);text-decoration:none}
+html[lang=zh-Hant] .technical-page h1,html[lang=zh-Hant] .technical-page h2,html[lang=zh-Hant] .technical-page h3,html[lang=zh-Hant] .technical-reading h3,html[lang=zh-Hant] .technical-reading-list a{font-family:'Noto Serif TC','Songti TC','PMingLiU',serif}
+@media(max-width:680px){.technical-reading-list{grid-template-columns:1fr;gap:20px}.technical-reading{margin-top:30px}.technical-page .article-mast,.technical-page .technical-article,.technical-page .article-footer{width:calc(100% - 36px)}.technical-page .article-mast{align-items:flex-start;flex-direction:column;gap:14px;padding-block:20px}.technical-page .languages{justify-content:flex-start}.technical-page .languages a:first-child{margin-left:-8px}.technical-page .article-intro{padding-top:32px}.technical-page .lede{font-size:16px}.technical-page h2{font-size:27px}.technical-page .article-figure{padding:12px;margin-inline:0}.technical-page .article-related{flex-direction:column}}
+@media print{.technical-page{background:white;color:#111;font-size:11pt}.technical-page .article-mast,.technical-page .breadcrumb,.technical-page .button,.technical-page .article-related,.technical-page .article-footer,.technical-reading{display:none}.technical-page .technical-article{width:100%}.technical-page .article-intro{padding-top:0}.technical-page h1{font-size:30pt}.technical-page h2{font-size:21pt;break-after:avoid}.technical-page .article-figure,.technical-page .article-note{break-inside:avoid}.technical-page .article-sources{font-size:9pt}}

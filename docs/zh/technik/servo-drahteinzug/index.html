@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不使用定長擋塊的送料方式，有什麼作用？ · Jern Yao</title>
+<meta name="description" content="多工位成型機的伺服與線性送料：避免擋塊接觸痕跡、評估切斷長度的一致性，並區分送料與連線預抽線。">
+<link rel="canonical" href="https://jernyao.de/zh/technik/servo-drahteinzug/">
+<link rel="alternate" hreflang="de" href="https://jernyao.de/technik/servo-drahteinzug/">
+<link rel="alternate" hreflang="en" href="https://jernyao.de/en/technik/servo-drahteinzug/">
+<link rel="alternate" hreflang="it" href="https://jernyao.de/it/technik/servo-drahteinzug/">
+<link rel="alternate" hreflang="sl" href="https://jernyao.de/sl/technik/servo-drahteinzug/">
+<link rel="alternate" hreflang="zh-Hant" href="https://jernyao.de/zh/technik/servo-drahteinzug/">
+<link rel="alternate" hreflang="x-default" href="https://jernyao.de/en/technik/servo-drahteinzug/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jern Yao · Hans Möhling">
+<meta property="og:url" content="https://jernyao.de/zh/technik/servo-drahteinzug/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="不使用定長擋塊的送料方式，有什麼作用？">
+<meta property="og:description" content="多工位成型機的伺服與線性送料：避免擋塊接觸痕跡、評估切斷長度的一致性，並區分送料與連線預抽線。">
+<meta property="og:image" content="https://jernyao.de/assets/technik/servo-drahteinzug-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="線材送向剪切機構、不使用切斷定長擋塊的功能示意圖">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/technical-articles.css?v=20261211">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "不使用定長擋塊的送料方式，有什麼作用？", "description": "多工位成型機的伺服與線性送料：避免擋塊接觸痕跡、評估切斷長度的一致性，並區分送料與連線預抽線。", "image": "https://jernyao.de/assets/technik/servo-drahteinzug-zh.png", "inLanguage": "zh-Hant", "mainEntityOfPage": "https://jernyao.de/zh/technik/servo-drahteinzug/", "author": {"@type": "Person", "name": "Hans Möhling"}, "publisher": {"@type": "Person", "name": "Hans Möhling", "url": "https://jernyao.de/"}, "datePublished": "2026-12-11", "dateModified": "2026-12-11"}</script>
+</head>
+<body class="technical-page">
+<a class="skip-link" href="#content">跳至內容</a>
+<header class="article-mast"><a class="brand" href="/zh/" aria-label="Jern Yao · 網站首頁"><img src="/assets/logo.png" alt="Jern Yao" width="141" height="38"></a><nav class="languages" aria-label="語言"><a href="/technik/servo-drahteinzug/" lang="de" hreflang="de">Deutsch</a>
+<a href="/en/technik/servo-drahteinzug/" lang="en" hreflang="en">English</a>
+<a href="/it/technik/servo-drahteinzug/" lang="it" hreflang="it">Italiano</a>
+<a href="/sl/technik/servo-drahteinzug/" lang="sl" hreflang="sl">Slovenščina</a>
+<a href="/zh/technik/servo-drahteinzug/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></nav></header>
+<main id="content" class="technical-article">
+<nav class="breadcrumb"><a href="/zh/technik/">技術詳解</a></nav>
+<article>
+<header class="article-intro"><p class="eyebrow">技術問答 · 線材送料</p><h1>不使用定長擋塊的送料方式，有什麼作用？</h1><div class="rule" aria-hidden="true"></div><p class="lede">切斷坯料提供後續各道成型工序所需的材料體積，因此，其長度與端面狀況值得關注。正曜介紹了不使用切斷定長擋塊的伺服與線性送料系統，目的是避免擋塊在切斷端面留下接觸痕跡。 <sup class="source-ref"><a href="#source-1" aria-label="製造商資料來源 1">[1]</a></sup></p></header>
+<figure class="article-figure"><img src="/assets/technik/servo-drahteinzug-zh.png" width="1200" height="630" alt="線材送向剪切機構、不使用切斷定長擋塊的功能示意圖" fetchpriority="high"><figcaption>編輯繪製的無切斷定長擋塊送料原理示意圖。</figcaption></figure>
+<section class="article-section"><h2>避免切斷時接觸定長擋塊</h2><p>上述伺服與線性送料系統不接觸切斷定長擋塊。可供應哪種機械配置，以及是否包含在供應範圍內，依所選型號確認。 <sup class="source-ref"><a href="#source-1" aria-label="製造商資料來源 1">[1]</a></sup></p><p>這項技術針對的是剪切前的線材送料，應與成型母模前的擋塊區分。後者支撐的是已切離、準備進一步加工的坯料。 <sup class="source-ref"><a href="#source-1" aria-label="製造商資料來源 1">[1]</a></sup></p></section>
+<section class="article-section"><h2>對製程規劃有何影響</h2><p>線材截面相同時，切斷長度改變，就會直接改變起始體積。因此，設備規劃應在預定運轉條件下評估整套送料配置，並分別記錄設定值、實際切斷長度及其變異。</p><p>比較時應納入線徑、材料狀態、表面及所需產能；放線架、矯直設備，以及現有抽線裝置的銜接，也屬於設備規劃的一部分。所需精度與產能依預定應用確定。</p></section>
+<section class="article-section"><h2>分別規劃送料與預抽線</h2><p>送料機構將材料送入機台；連線預抽線則另外改變線材截面與材料狀態。規劃時不能混淆這兩項工作。因此，客戶現有的抽線設備仍是整體設備方案中的獨立單元。</p><p>技術討論應包括所需切斷長度範圍、允許的變異及端面要求。接著再針對所選型號，確定可供應的送料配置，以及它如何與現有設備配合。</p></section>
+<aside class="article-action"><a class="button" href="/konfigurator/?lang=zh">依技術需求篩選合適機型</a></aside>
+<section class="article-sources"><h2>製造商資料來源</h2><p>製造商資料：正曜企業股份有限公司。編輯、翻譯與自製原理圖：Hans Möhling · jernyao.de。</p><ol><li id="source-1"><a href="https://www.jernyao.com/style/frame/m3/about.asp?Directory_ID=2662&amp;content_set=color_1&amp;customer_id=1503&amp;lang=1&amp;name_id=48668">Jern Yao · 公司簡介 · 繁體中文</a></li>
+<li id="source-2"><a href="https://www.jernyao.com/en/2-1503/a/Company-Profile.html">Jern Yao · Company Profile · English</a></li></ol></section>
+</article>
+<nav class="article-related" aria-label="相關主題"><a href="/zh/technik/">相關主題 →</a>
+<a href="/zh/technik/qtc-werkzeugwechsel/">在成型機外預先準備換模</a>
+<a href="/zh/technik/langhub-hohlteile/">用於中空與管狀零件的長行程機型</a>
+<a href="/zh/technik/transfer-180-grad/">移送系統的 180 度：兩種不同功能</a></nav>
+</main>
+<footer class="article-footer"><a href="/zh/">網站首頁</a><a href="/zh/katalog/">型錄與公司簡介</a><a href="/zh/#impressum">法律聲明</a><a href="/zh/#datenschutz">隱私權</a></footer>
+</body>
+</html>
