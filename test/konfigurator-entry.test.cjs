@@ -41,6 +41,21 @@ function mounted(search){
 }
 
 const quietPrompt='Wählen Sie Suchkriterien, um passende Maschinen anzuzeigen.';
+test('drawing dialogue, calculation and the qualitative concept stay distinct in both modules',()=>{
+  const drawing=fs.readFileSync(path.join(__dirname,'../docs/auslegung/index.html'),'utf8');
+  const note=source=>source.match(/<div id="calculation-method-note">([\s\S]*?)<\/div>/)[1];
+  assert.equal(note(html),note(drawing));
+  assert.match(note(html),/80 Jahre Umformwissen/);
+  assert.match(note(html),/Berechnung und Maschinenprüfung erfolgen ohne KI/);
+  const button=html.match(/<button[^>]+id="geometry-analyse"[^>]*>([^<]+)<\/button>/);
+  assert.match(button[0],/aria-describedby="geometry-concept-help"/);
+  const help=html.match(/id="geometry-concept-help">([^<]+)</)[1];
+  const texts=[...note(html).matchAll(/<(?:strong|p)>([^<]+)</g)].map(m=>m[1]).concat(help);
+  for(const [lang,label] of Object.entries({de:'Stadienkonzept skizzieren',it:'Abbozza la sequenza di formatura',sl:'Pripravi osnutek zaporedja stopenj',en:'Outline the forming sequence',zh:'擬定成形道次草案'})){
+    assert.equal(I.t(button[1],lang),label);
+    if(lang!=='de')for(const text of texts)assert.notEqual(I.t(text,lang),text,lang);
+  }
+});
 test('public configurator header links address separate machine, part and drawing workflows',()=>{
   const nav=html.match(/<div class="wrap mast">([\s\S]*?)<\/nav>/)[1];
   assert.deepEqual([...nav.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]),
