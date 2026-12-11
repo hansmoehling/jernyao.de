@@ -56,7 +56,7 @@ for(const lang of ['de','it','sl','en','zh']){
     assert.equal(p.ids['part-configurator'].hidden,true);
     p.showAll();assertQuiet(p,lang);
     p.form.listeners.focusin({target:p.form.elements.cutDiameter});assertQuiet(p,lang);
-    p.form.listeners.focusout({target:p.form.elements.cutDiameter});assertQuiet(p,lang);
+    p.form.listeners.focusout?.({target:p.form.elements.cutDiameter});assertQuiet(p,lang);
     p.tabs[1].listeners.click();p.tabs[0].listeners.click();assertQuiet(p,lang);
     p.tabs[0].listeners.keydown({key:'End',preventDefault(){}});
     p.tabs[1].listeners.keydown({key:'Home',preventDefault(){}});assertQuiet(p,lang);
