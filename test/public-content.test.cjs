@@ -9,6 +9,33 @@ const languages=['de','en','it','sl','zh'];
 const prefix=lang=>lang==='de'?'':lang+'/';
 const graph=text=>JSON.parse(text.match(/<script id="jy-structured-data" type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
 
+test('editorial pages attribute machine data to Jern Yao without third-party source links',()=>{
+  const allowedHosts=new Set(['jernyao.com','www.jernyao.com','jernyao.de','www.jernyao.de','jern-yao.de','www.jern-yao.de']);
+  let sourceSections=0;
+  const visit=directory=>{
+    for(const entry of fs.readdirSync(directory,{withFileTypes:true})){
+      const file=path.join(directory,entry.name);
+      if(entry.isDirectory()){visit(file);continue;}
+      if(!entry.name.endsWith('.html'))continue;
+      const relative=path.relative(root,file).replaceAll('\\','/');
+      // The generated configurators have their own data/rendering regression checks.
+      if(['auslegung/index.html','konfigurator/index.html'].includes(relative))continue;
+      const html=fs.readFileSync(file,'utf8');
+      assert(!/truformequipment|trueformequipment|osyltd|Vertriebsangabe|Jern-Yao-Vertrieb/i.test(html),relative);
+      for(const [section] of html.matchAll(/<section\b[^>]*class="[^"]*\barticle-sources\b[^"]*"[^>]*>[\s\S]*?<\/section>/g)){
+        sourceSections++;
+        assert(/Jern Yao Enterprises Co\., Ltd\.|正曜企業股份有限公司/.test(section),relative);
+        for(const [,href] of section.matchAll(/href="([^"]+)"/g)){
+          const target=new URL(href.replaceAll('&amp;','&'),'https://jernyao.de/');
+          assert(target.protocol==='https:'&&allowedHosts.has(target.hostname),`${relative}: ${href}`);
+        }
+      }
+    }
+  };
+  visit(root);
+  assert(sourceSections>=45,'the technical articles in all five languages must be covered');
+});
+
 test('all homepage notices identify Hans in Ljubljana separately from the Taiwan manufacturer',()=>{
   for(const lang of languages){
     const text=read(prefix(lang)+'index.html');
