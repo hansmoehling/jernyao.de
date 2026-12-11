@@ -16,6 +16,9 @@ test('dated technical article evidence is complete, scoped and free of private c
   assert.deepEqual(data.articles['transfer-180-grad'].pages, [1]);
   const raw = JSON.stringify(data);
   assert(!/\bEUR\b|€|\bpayment\b|\bFOB\b|C:\\\\|priceVerification|customerAddress|customerName|buyerAddress|quotationNumber|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(raw));
+  assert.equal(data.date, '2026-12-10', 'internal evidence date remains traceable');
+  const visibleSourceAndScope = JSON.stringify([data.source, data.scope]);
+  assert(!/Angebot|offer dated|Technical offer|Offerta tecnica|nell.offerta|ponudb|報價|2026|10\.12\./i.test(visibleSourceAndScope), 'readers see technical manufacturer documentation, not quotation context');
 });
 
 for (const [slug, article] of Object.entries(data.articles)) {
@@ -29,6 +32,7 @@ for (const [slug, article] of Object.entries(data.articles)) {
       assert(article[lang].heading.length > 10);
       assert(html.includes(article[lang].heading));
       const section = html.match(/<section class="article-section" data-technical-offer="2026-12-10">(.*?)<\/section>/s)[1];
+      assert(!/Angebot vom|Angebotsumfang|angebotenen JBP-Ausführung|offered JBP configuration|offered configurations|configurazione JBP offerta|ponujeni izvedbi|報價/.test(section));
       for (const model of data.models) assert(section.includes(model));
       const refs = [...section.matchAll(/href="#(source-\d+)"/g)];
       assert.equal(refs.length, article[lang].paragraphs.length + 1);

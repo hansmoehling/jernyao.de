@@ -17,7 +17,7 @@ Die öffentliche Zeichnungsanfrage verwendet `zh-Hant` und lokale, sprachabhäng
 
 ## Technische Fachartikel
 
-Die modellbezogenen Ergänzungen aus dem Herstellerangebot vom 10.12.2026 liegen ohne kaufmännische Angaben in `website/technical-offer-additions.json`. `python -X utf8 website/technical_offer_additions.py` ergänzt sieben bestehende Themen in allen fünf Sprachen samt genauen Quellenangaben. Der Schritt läuft auch bei `website/enrich.py`, einschließlich `--modules-only`, und muss nach einem externen Neubau der Fachartikel erneut ausgeführt werden. Er ist idempotent; Originalangebot, Kundenangaben und Preise gehören nicht in dieses Repository. Die drei zusätzlich beschlossenen Beitragsthemen bleiben bis zur gesonderten Artikelproduktion in der Redaktionsplanung auf Google Drive.
+Die modellbezogenen Ergänzungen aus technischen Herstellerunterlagen liegen ohne kaufmännische Angaben in `website/technical-offer-additions.json`. Das interne Datum erhält die genaue Belegzuordnung; sichtbar werden Hersteller, technische Ausführung und Seitenangaben referenziert. `python -X utf8 website/technical_offer_additions.py` ergänzt sieben bestehende Themen in allen fünf Sprachen. Der Schritt läuft auch bei `website/enrich.py`, einschließlich `--modules-only`, und muss nach einem externen Neubau der Fachartikel erneut ausgeführt werden. Er ist idempotent; vertrauliche Originalbelege, Kundenangaben und Preise gehören nicht in dieses Repository. Die drei zusätzlich beschlossenen Beitragsthemen bleiben bis zur gesonderten Artikelproduktion in der Redaktionsplanung auf Google Drive.
 
 ## Öffentliche Inhalte und Impressum
 

@@ -3,18 +3,18 @@
   "date": "2026-12-10",
   "models": ["JBP-24B6S", "JBP-30B6S", "JBP-36B6S"],
   "source": {
-    "de": "Jern Yao Enterprises Co., Ltd. · Technischer Angebotsumfang vom 10.12.2026 · Ausstattungsübersicht und technische Anlagen, Seiten {pages}. Die Angaben gelten für die dort angebotenen Ausführungen.",
-    "en": "Jern Yao Enterprises Co., Ltd. · Technical offer dated 10 December 2026 · Equipment schedule and technical appendices, pages {pages}. The information applies to the configurations offered in that document.",
-    "it": "Jern Yao Enterprises Co., Ltd. · Offerta tecnica del 10 dicembre 2026 · Elenco delle dotazioni e allegati tecnici, pagine {pages}. Le indicazioni si riferiscono alle configurazioni offerte nel documento.",
-    "sl": "Jern Yao Enterprises Co., Ltd. · Tehnična ponudba z dne 10. decembra 2026 · Seznam opreme in tehnične priloge, strani {pages}. Podatki veljajo za izvedbe, ponujene v tem dokumentu.",
-    "zh": "Jern Yao Enterprises Co., Ltd. · 2026年12月10日技術報價文件 · 配備表與技術附件，第{pages}頁。以下資料適用於該文件所列的供貨配置。"
+    "de": "Jern Yao Enterprises Co., Ltd. · Technische Ausstattungsunterlagen, Seiten {pages}. Die Angaben gelten für die hier beschriebenen Maschinenausführungen.",
+    "en": "Jern Yao Enterprises Co., Ltd. · Technical equipment documentation, pages {pages}. The information applies to the machine configurations covered here.",
+    "it": "Jern Yao Enterprises Co., Ltd. · Documentazione tecnica delle dotazioni, pagine {pages}. Le indicazioni si riferiscono alle configurazioni della macchina trattate qui.",
+    "sl": "Jern Yao Enterprises Co., Ltd. · Tehnična dokumentacija opreme, strani {pages}. Podatki veljajo za tukaj predstavljene izvedbe strojev.",
+    "zh": "Jern Yao Enterprises Co., Ltd. · 技術配備文件，第{pages}頁。資料適用於本文所述的機器配置。"
   },
   "scope": {
-    "de": "Für die Ausführungen JBP-24B6S, JBP-30B6S und JBP-36B6S bietet Jern Yao im Angebot vom 10. Dezember 2026 folgendes Ausstattungspaket:",
-    "en": "For the JBP-24B6S, JBP-30B6S and JBP-36B6S configurations, Jern Yao offers the following equipment package in its offer dated 10 December 2026:",
-    "it": "Per le configurazioni JBP-24B6S, JBP-30B6S e JBP-36B6S, Jern Yao offre il seguente pacchetto di dotazioni nell’offerta del 10 dicembre 2026:",
-    "sl": "Za izvedbe JBP-24B6S, JBP-30B6S in JBP-36B6S Jern Yao v ponudbi z dne 10. decembra 2026 ponuja naslednji sklop opreme:",
-    "zh": "在2026年12月10日的報價中，Jern Yao 為 JBP-24B6S、JBP-30B6S 及 JBP-36B6S 的指定配置提供下列配備："
+    "de": "Für die hier behandelten Ausführungen JBP-24B6S, JBP-30B6S und JBP-36B6S bietet Jern Yao folgendes Ausstattungspaket:",
+    "en": "For the JBP-24B6S, JBP-30B6S and JBP-36B6S configurations covered here, Jern Yao offers the following equipment package:",
+    "it": "Per le configurazioni JBP-24B6S, JBP-30B6S e JBP-36B6S qui trattate, Jern Yao offre il seguente pacchetto di dotazioni:",
+    "sl": "Za tukaj obravnavane izvedbe JBP-24B6S, JBP-30B6S in JBP-36B6S Jern Yao ponuja naslednji sklop opreme:",
+    "zh": "針對本文所述的 JBP-24B6S、JBP-30B6S 及 JBP-36B6S 配置，Jern Yao 提供下列配備："
   },
   "articles": {
     "qtc-werkzeugwechsel": {
@@ -61,14 +61,14 @@
         "heading": "Zuführen, unterstützen und ausschleusen getrennt betrachten",
         "paragraphs": [
           "Jern Yao bietet PFAS zur Unterstützung kurzer Teile und eine separate Abschnittzuführung als eigenständige Optionen. Zur enthaltenen Ausstattung gehört die Zwangsöffnung des ersten Transferfingers zum Abwerfen kurzer Abschnitte oder fehlerhafter Teile.",
-          "Unterstützung eines vorgesehenen Kurzrohlings und Ausschleusung eines Fehlteils erfüllen unterschiedliche Aufgaben. Aus der PFAS-Option allein ergibt sich keine neue Mindestabschnittlänge. Die angegebenen Mindestlängen von 23, 30 beziehungsweise 34 mm bleiben für diese angebotenen Ausführungen eigenständige Prüfdaten."
+          "Unterstützung eines vorgesehenen Kurzrohlings und Ausschleusung eines Fehlteils erfüllen unterschiedliche Aufgaben. Aus der PFAS-Option allein ergibt sich keine neue Mindestabschnittlänge. Die angegebenen Mindestlängen von 23, 30 beziehungsweise 34 mm bleiben für diese Ausführungen eigenständige Prüfdaten."
         ]
       },
       "en": {
         "heading": "Treat feeding, support and rejection as separate functions",
         "paragraphs": [
           "Jern Yao offers PFAS short-part support and a separate blank-feeding system as independent options. The included equipment provides forced opening of the first transfer finger to drop short blanks or defective parts.",
-          "Supporting an intended short blank and rejecting a faulty part serve different purposes. The PFAS option alone does not establish a new minimum cut-off length. The stated minima of 23, 30 and 34 mm respectively remain separate checks for these offered configurations."
+          "Supporting an intended short blank and rejecting a faulty part serve different purposes. The PFAS option alone does not establish a new minimum cut-off length. The stated minima of 23, 30 and 34 mm respectively remain separate checks for these configurations."
         ]
       },
       "it": {
@@ -82,49 +82,49 @@
         "heading": "Podajanje, podpiranje in izločanje so ločene naloge",
         "paragraphs": [
           "Jern Yao ponuja podporni sistem PFAS za kratke obdelovance in ločen sistem podajanja odrezkov kot samostojni opciji. Vključena oprema omogoča prisilno odpiranje prve prijemalne klešče za izmet kratkih odrezkov ali neustreznih kosov.",
-          "Podpiranje predvidenega kratkega surovca in izločanje neustreznega kosa imata različna namena. Sama opcija PFAS ne določa nove najmanjše dolžine odrezka. Navedene najmanjše dolžine 23, 30 oziroma 34 mm ostajajo ločeni kontrolni podatki za te ponujene izvedbe."
+          "Podpiranje predvidenega kratkega surovca in izločanje neustreznega kosa imata različna namena. Sama opcija PFAS ne določa nove najmanjše dolžine odrezka. Navedene najmanjše dolžine 23, 30 oziroma 34 mm ostajajo ločeni kontrolni podatki za te izvedbe."
         ]
       },
       "zh": {
         "heading": "分別評估送料、支撐與排除不良品",
         "paragraphs": [
           "Jern Yao 提供 PFAS 短工件支撐系統及獨立的毛坯送料系統，兩者為分別選配。供貨配備包含第一支移送夾指的強制開啟功能，用於排出短毛坯或不良品。",
-          "支撐製程所需的短毛坯與排除不良品，是不同的功能。僅憑 PFAS 選配，不能推定新的最小切斷長度。這三種報價配置所列的最小長度分別為 23、30 及 34 mm，仍須獨立檢核。"
+          "支撐製程所需的短毛坯與排除不良品，是不同的功能。僅憑 PFAS 選配，不能推定新的最小切斷長度。這三種配置所列的最小長度分別為 23、30 及 34 mm，仍須獨立檢核。"
         ]
       }
     },
     "motorisches-einrichten": {
       "pages": [1, 3],
       "de": {
-        "heading": "Motorische Längenverstellung in der angebotenen JBP-Ausführung",
+        "heading": "Motorische Längenverstellung bei JBP",
         "paragraphs": [
           "Digitale motorische Verstellungen für KO-Länge, Anschlag und Vorschublänge sind enthalten. Die Vorschublängenverstellung gehört hier zu einem Ratschen-/Klinkenvorschub. Die motorische Längenverstellung und der Antrieb des Drahtvorschubs sind getrennte Funktionen.",
           "Enthalten sind außerdem eine PKO-Kurve mit dreistufiger Hubumschaltung, eine HMI mit Maschinendrehwinkelanzeige, eine Siemens Safety PLC und ein deutsches Bedienpanel. EWON-Fernüberwachung der PLC bietet Jern Yao als zusätzliche Option an."
         ]
       },
       "en": {
-        "heading": "Motorised length adjustment in the offered JBP configuration",
+        "heading": "Motorised length adjustment on JBP machines",
         "paragraphs": [
           "Digital motorised adjustment of KO length, stopper position and feed length is included. Here, feed-length adjustment belongs to a ratchet-and-pawl feeding system. Motorised length adjustment and the wire-feed drive are separate functions.",
           "The package also includes a PKO cam with three-position stroke adjustment, an HMI displaying the machine running angle, a Siemens Safety PLC and a German-language operating panel. Jern Yao offers EWON remote monitoring of the PLC as an additional option."
         ]
       },
       "it": {
-        "heading": "Regolazione motorizzata delle lunghezze nella configurazione JBP offerta",
+        "heading": "Regolazione motorizzata delle lunghezze sulle JBP",
         "paragraphs": [
           "Sono comprese le regolazioni digitali motorizzate della corsa KO, della posizione dell’arresto e della lunghezza di avanzamento. In questa configurazione la regolazione dell’avanzamento fa parte di un sistema a ruota dentata e nottolino. La regolazione motorizzata della lunghezza e l’azionamento dell’avanzamento del filo sono funzioni separate.",
           "Sono inoltre compresi una camma PKO con regolazione della corsa su tre posizioni, un’interfaccia HMI con indicazione dell’angolo macchina, un Siemens Safety PLC e un pannello operatore in tedesco. Jern Yao offre il monitoraggio remoto del PLC tramite EWON come opzione aggiuntiva."
         ]
       },
       "sl": {
-        "heading": "Motorno nastavljanje dolžin pri ponujeni izvedbi JBP",
+        "heading": "Motorno nastavljanje dolžin pri JBP",
         "paragraphs": [
           "Vključeno je digitalno motorno nastavljanje hoda KO, položaja omejevalnika in dolžine podajanja. Nastavljanje dolžine podajanja pri tej izvedbi pripada podajalnemu sistemu z ragljo in zaskočko. Motorno nastavljanje dolžine in pogon podajanja žice sta ločeni funkciji.",
           "Vključeni so tudi odmikač PKO s tremi položaji nastavitve hoda, vmesnik HMI s prikazom kota stroja, Siemens Safety PLC in upravljalna plošča v nemščini. Oddaljeni nadzor PLC prek sistema EWON Jern Yao ponuja kot dodatno opcijo."
         ]
       },
       "zh": {
-        "heading": "報價 JBP 配置的電動長度調整",
+        "heading": "JBP 的電動長度調整",
         "paragraphs": [
           "配備包含 KO 長度、擋料位置及送料長度的數位電動調整。此配置的送料長度調整用於棘輪與棘爪送料機構。電動長度調整與線材送料驅動是兩項不同的功能。",
           "另包含具有三段行程調整的 PKO 凸輪、顯示機器運轉角度的 HMI、Siemens Safety PLC 及德文操作面板。Jern Yao 另提供 EWON PLC 遠端監控作為選配。"
@@ -248,38 +248,38 @@
     "stadien-werkzeug-simulation": {
       "pages": [1, 2, 3],
       "de": {
-        "heading": "Die angebotene Ausführung gehört zum Stadienkonzept",
+        "heading": "Die technische Ausführung gehört zum Stadienkonzept",
         "paragraphs": [
           "Der Beschnitt ist bei diesen Ausführungen in der letzten Station vorgesehen. Wird er für das Bauteil benötigt, gehört diese Stationsbelegung bereits in die Vorstudie. Kurzteilunterstützung, Abschnittzuführung und die zusätzliche Fertigteilentnahme sind getrennt angebotene Optionen, die zur jeweiligen Übergabefolge passen müssen.",
-          "Für die Auslegung zählt außerdem der datierte Ausführungsstand. Die mechanische Höchsthubzahl ist laut technischer Anlage keine zugesicherte Produktionsleistung. Die Planungsausbringung wird deshalb für Bauteil, Länge, Werkstoff und Prozess gesondert beurteilt."
+          "Für die Auslegung zählt außerdem die konkrete technische Ausführung. Die mechanische Höchsthubzahl ist laut technischen Unterlagen keine zugesicherte Produktionsleistung. Die Planungsausbringung wird deshalb für Bauteil, Länge, Werkstoff und Prozess gesondert beurteilt."
         ]
       },
       "en": {
-        "heading": "The offered configuration belongs in the stage concept",
+        "heading": "The technical configuration belongs in the stage concept",
         "paragraphs": [
           "For these configurations, trimming is assigned to the final station. If the component requires trimming, that station allocation belongs in the preliminary study. Short-part support, blank feeding and additional finished-part take-out are separately offered options that must suit the transfer sequence.",
-          "Sizing also depends on the dated configuration. According to the technical appendix, the maximum mechanical stroke rate is not a guaranteed production rate. Planning output is therefore assessed separately for the component, length, material and process."
+          "Sizing also depends on the specific technical configuration. According to the technical documentation, the maximum mechanical stroke rate is not a guaranteed production rate. Planning output is therefore assessed separately for the component, length, material and process."
         ]
       },
       "it": {
-        "heading": "La configurazione offerta fa parte del progetto delle fasi",
+        "heading": "La configurazione tecnica fa parte del progetto delle fasi",
         "paragraphs": [
           "Per queste configurazioni la tranciatura è prevista nell’ultima stazione. Se il componente la richiede, tale assegnazione va inserita già nello studio preliminare. Il supporto dei pezzi corti, l’alimentazione degli spezzoni e il prelievo aggiuntivo dei pezzi finiti sono opzioni offerte separatamente e devono essere compatibili con la sequenza di trasferimento.",
-          "Nel dimensionamento conta anche la revisione datata della configurazione. Secondo l’allegato tecnico, la cadenza meccanica massima non costituisce una produzione garantita. La produzione prevista va quindi valutata separatamente in base al componente, alla lunghezza, al materiale e al processo."
+          "Nel dimensionamento conta anche la configurazione tecnica specifica. Secondo la documentazione tecnica, la cadenza meccanica massima non costituisce una produzione garantita. La produzione prevista va quindi valutata separatamente in base al componente, alla lunghezza, al materiale e al processo."
         ]
       },
       "sl": {
-        "heading": "Ponujena izvedba je del zasnove preoblikovalnih stopenj",
+        "heading": "Tehnična izvedba je del zasnove preoblikovalnih stopenj",
         "paragraphs": [
           "Pri teh izvedbah je obrezovanje predvideno na zadnji postaji. Če ga izdelek potrebuje, mora biti ta postaja zanj predvidena že v predhodni študiji. Podpora kratkih obdelovancev, podajanje odrezkov in dodatni odvzem končnih izdelkov so ločeno ponujene opcije, ki morajo ustrezati zaporedju prenosa.",
-          "Pri dimenzioniranju je pomembna tudi datirana izvedba stroja. Po tehnični prilogi največje mehansko število gibov ne pomeni zagotovljene proizvodne zmogljivosti. Načrtovano proizvodnjo zato ocenjujemo posebej glede na izdelek, dolžino, material in postopek."
+          "Pri dimenzioniranju je pomembna tudi konkretna tehnična izvedba stroja. Po tehnični dokumentaciji največje mehansko število gibov ne pomeni zagotovljene proizvodne zmogljivosti. Načrtovano proizvodnjo zato ocenjujemo posebej glede na izdelek, dolžino, material in postopek."
         ]
       },
       "zh": {
-        "heading": "將報價配置納入工序規劃",
+        "heading": "將技術配置納入工序規劃",
         "paragraphs": [
           "這些配置將修邊安排在最後一個工位。若工件需要修邊，初步研究就應預留該工位。短工件支撐、毛坯送料及額外的成品取出功能，均為分別提供的選配，必須符合實際移送順序。",
-          "選型也須依據有日期的配置版本。技術附件明確指出，最高機械衝程頻率並非保證的生產產量。因此，規劃產量應依工件、長度、材料與製程另外評估。"
+          "選型也須依據具體的技術配置。技術文件明確指出，最高機械衝程頻率並非保證的生產產量。因此，規劃產量應依工件、長度、材料與製程另外評估。"
         ]
       }
     }
