@@ -7,7 +7,10 @@ const html=fs.readFileSync(path.join(__dirname,'../docs/konfigurator/index.html'
 const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 const machines=JSON.parse(html.match(/<script id="daten" type="application\/json">(.*?)<\/script>/s)[1]);
 function exported(marker){const script=scripts.find(s=>s.slice(0,350).includes(marker));assert(script,marker);const context={module:{exports:{}},URLSearchParams};vm.runInNewContext(script,context);return context.module.exports;}
-const D=exported('root.JYMachineDirect=api'),P=exported('root.JYMachinePlausibility=api');
+// Run the actual browser bundles in order, including the shared cutoff helper.
+const context={URLSearchParams};context.window=context;
+for(const script of scripts)if(['root.JYMachineDetails=api','root.JYMachinePlausibility=api','root.JYMachineDirect=api'].some(marker=>script.includes(marker)))vm.runInNewContext(script,context);
+const D=context.JYMachineDirect,P=context.JYMachinePlausibility;
 const I=exported('root.JYI18N=api');
 
 class Element {
@@ -23,7 +26,7 @@ function mounted(search){
   const ids={};for(const id of ['machine-direct','direct-filters','direct-results','direct-conflicts','direct-turn-length','direct-error','direct-count','direct-show-all','part-configurator'])ids[id]=new Element();
   ids.daten={textContent:JSON.stringify(machines)};
   const form=ids['direct-filters'];form.elements={};
-  for(const name of ['family','rotational',...D.NUMERIC_KEYS]){form.elements[name]=new Element();form.elements[name].name=name;}
+  for(const name of ['family','cutBasis','rotational',...D.NUMERIC_KEYS]){form.elements[name]=new Element();form.elements[name].name=name;}
   form.elements.family.options=['','bolt','parts','nut'].map(value=>Object.assign(new Element(),{value}));
   const stations=[...html.matchAll(/data-direct-station="(\d+)"/g)].map(match=>{const el=new Element();el.dataset.directStation=match[1];return el;});
   assert.equal(stations.length,7);
@@ -64,6 +67,21 @@ for(const lang of ['de','it','sl','en','zh']){
     p.changeLanguage(lang);assertQuiet(p,lang);
   });
 }
+
+test('switching F40 to F60 uses the empirical value on all public cards and preserves wire input',()=>{
+  assert.match(html,/<select name="cutBasis">/);
+  const p=mounted('?lang=de');
+  const {cutDiameter,cutBasis}=p.form.elements;
+  assert.equal(cutBasis.value,'F40');
+  cutDiameter.value='16';p.form.listeners.input({target:cutDiameter});p.showAll();
+  assert.deepEqual(p.models().sort(),machines.filter(m=>m.cd>=16).map(m=>m.m).sort());
+  cutBasis.value='F60';p.form.listeners.change({target:cutBasis});p.showAll();
+  assert.deepEqual(p.models().sort(),machines.filter(m=>m.cd>=20).map(m=>m.m).sort());
+  assert.equal(cutDiameter.value,'16');
+  assert.match(p.ids['direct-results'].innerHTML,/F60-Richtwert/);
+  assert.doesNotMatch(p.ids['direct-results'].innerHTML,/€|\bEUR\b/);
+  p.reset();assertQuiet(p);assert.equal(cutBasis.value,'F40');
+});
 
 test('empty and invalid deep links do not count as a search',()=>{
   for(const query of ['', '?series=UNKNOWN', '?stations=0', '?series=UNKNOWN&stations=9']){
