@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "models": ["JBP-24B6S", "JBP-30B6S", "JBP-36B6S"],
+  "source": {
+    "de": "Jern Yao Enterprises Co., Ltd. · Technischer Angebotsumfang vom 10.12.2026 · Ausstattungsübersicht und technische Anlagen, Seiten {pages}. Die Angaben gelten für die dort angebotenen Ausführungen.",
+    "en": "Jern Yao Enterprises Co., Ltd. · Technical offer dated 10 December 2026 · Equipment schedule and technical appendices, pages {pages}. The information applies to the configurations offered in that document.",
+    "it": "Jern Yao Enterprises Co., Ltd. · Offerta tecnica del 10 dicembre 2026 · Elenco delle dotazioni e allegati tecnici, pagine {pages}. Le indicazioni si riferiscono alle configurazioni offerte nel documento.",
+    "sl": "Jern Yao Enterprises Co., Ltd. · Tehnična ponudba z dne 10. decembra 2026 · Seznam opreme in tehnične priloge, strani {pages}. Podatki veljajo za izvedbe, ponujene v tem dokumentu.",
+    "zh": "Jern Yao Enterprises Co., Ltd. · 2026年12月10日技術報價文件 · 配備表與技術附件，第{pages}頁。以下資料適用於該文件所列的供貨配置。"
+  },
+  "scope": {
+    "de": "Für die Ausführungen JBP-24B6S, JBP-30B6S und JBP-36B6S bietet Jern Yao im Angebot vom 10. Dezember 2026 folgendes Ausstattungspaket:",
+    "en": "For the JBP-24B6S, JBP-30B6S and JBP-36B6S configurations, Jern Yao offers the following equipment package in its offer dated 10 December 2026:",
+    "it": "Per le configurazioni JBP-24B6S, JBP-30B6S e JBP-36B6S, Jern Yao offre il seguente pacchetto di dotazioni nell’offerta del 10 dicembre 2026:",
+    "sl": "Za izvedbe JBP-24B6S, JBP-30B6S in JBP-36B6S Jern Yao v ponudbi z dne 10. decembra 2026 ponuja naslednji sklop opreme:",
+    "zh": "在2026年12月10日的報價中，Jern Yao 為 JBP-24B6S、JBP-30B6S 及 JBP-36B6S 的指定配置提供下列配備："
+  },
+  "articles": {
+    "qtc-werkzeugwechsel": {
+      "pages": [1, 3],
+      "de": {
+        "heading": "Schnellwechsel beginnt bei den einzelnen Komponenten",
+        "paragraphs": [
+          "Zum enthaltenen Lieferumfang gehören Schnellwechselsysteme für Abschneidmesser, Abschneidbuchsenhalter, Vorschubrolle und Beschnittkurve. Der Beschnitt ist in der letzten Station vorgesehen.",
+          "Als gesonderte Optionen bietet Jern Yao das QTC-System für Stempel- und Matrizenblöcke mit Ausrichtung außerhalb der Maschine sowie einen Portalkran an. Beim Vergleich von Rüstkonzepten werden deshalb Komponentenwechsel, kompletter Blockwechsel und Werkzeughandhabung einzeln erfasst."
+        ]
+      },
+      "en": {
+        "heading": "Quick change starts with individual components",
+        "paragraphs": [
+          "The included equipment provides quick-change systems for the cut-off knife, cut-off quill holder, feed roller and trimming cam. Trimming is assigned to the final station.",
+          "As separate options, Jern Yao offers QTC for punch and die blocks with alignment outside the machine, and a gantry crane. A comparison of setup arrangements therefore considers component changes, complete block changes and tool handling individually."
+        ]
+      },
+      "it": {
+        "heading": "Il cambio rapido parte dai singoli componenti",
+        "paragraphs": [
+          "La dotazione compresa include sistemi di cambio rapido per il coltello di taglio, il portaboccola di taglio, il rullo di avanzamento e la camma di tranciatura. La tranciatura è prevista nell’ultima stazione.",
+          "Come opzioni separate, Jern Yao offre il QTC per i blocchi punzoni e matrici con allineamento esterno alla macchina e una gru a portale. Nel confronto dei sistemi di attrezzaggio si valutano quindi separatamente il cambio dei componenti, il cambio del blocco completo e la movimentazione degli utensili."
+        ]
+      },
+      "sl": {
+        "heading": "Hitra menjava se začne pri posameznih sestavnih delih",
+        "paragraphs": [
+          "Vključena oprema obsega sisteme hitre menjave odreznega noža, držala odrezne puše, podajalnega valja in odmikača za obrezovanje. Obrezovanje je predvideno na zadnji postaji.",
+          "Kot ločeni opciji Jern Yao ponuja QTC za bloke pestičev in matric z nastavljanjem zunaj stroja ter portalno dvigalo. Pri primerjavi priprave stroja zato ločeno obravnavamo menjavo sestavnih delov, menjavo celotnega bloka in ravnanje z orodji."
+        ]
+      },
+      "zh": {
+        "heading": "快速換模從個別組件開始",
+        "paragraphs": [
+          "供貨範圍包含切刀、切斷套筒座、送料滾輪及修邊凸輪的快速更換系統。修邊安排在最後一個工位。",
+          "Jern Yao 另提供可在機外對準的沖頭與模具整組快速更換系統，以及龍門吊車作為選配。因此，比較換模方案時，應分別評估組件更換、整組更換及工具搬運。"
+        ]
+      }
+    },
+    "kurze-abschnitte": {
+      "pages": [1, 2, 3],
+      "de": {
+        "heading": "Zuführen, unterstützen und ausschleusen getrennt betrachten",
+        "paragraphs": [
+          "Jern Yao bietet PFAS zur Unterstützung kurzer Teile und eine separate Abschnittzuführung als eigenständige Optionen. Zur enthaltenen Ausstattung gehört die Zwangsöffnung des ersten Transferfingers zum Abwerfen kurzer Abschnitte oder fehlerhafter Teile.",
+          "Unterstützung eines vorgesehenen Kurzrohlings und Ausschleusung eines Fehlteils erfüllen unterschiedliche Aufgaben. Aus der PFAS-Option allein ergibt sich keine neue Mindestabschnittlänge. Die angegebenen Mindestlängen von 23, 30 beziehungsweise 34 mm bleiben für diese angebotenen Ausführungen eigenständige Prüfdaten."
+        ]
+      },
+      "en": {
+        "heading": "Treat feeding, support and rejection as separate functions",
+        "paragraphs": [
+          "Jern Yao offers PFAS short-part support and a separate blank-feeding system as independent options. The included equipment provides forced opening of the first transfer finger to drop short blanks or defective parts.",
+          "Supporting an intended short blank and rejecting a faulty part serve different purposes. The PFAS option alone does not establish a new minimum cut-off length. The stated minima of 23, 30 and 34 mm respectively remain separate checks for these offered configurations."
+        ]
+      },
+      "it": {
+        "heading": "Distinguere alimentazione, supporto ed espulsione degli scarti",
+        "paragraphs": [
+          "Jern Yao offre il sistema PFAS di supporto dei pezzi corti e un sistema separato di alimentazione degli spezzoni come opzioni indipendenti. La dotazione compresa prevede l’apertura forzata della prima pinza di trasferimento per scaricare spezzoni corti o pezzi difettosi.",
+          "Sostenere uno spezzone corto previsto dal processo ed eliminare un pezzo difettoso sono funzioni diverse. La sola opzione PFAS non definisce una nuova lunghezza minima di taglio. I minimi indicati di 23, 30 e 34 mm, rispettivamente, restano dati da verificare separatamente per queste configurazioni."
+        ]
+      },
+      "sl": {
+        "heading": "Podajanje, podpiranje in izločanje so ločene naloge",
+        "paragraphs": [
+          "Jern Yao ponuja podporni sistem PFAS za kratke obdelovance in ločen sistem podajanja odrezkov kot samostojni opciji. Vključena oprema omogoča prisilno odpiranje prve prijemalne klešče za izmet kratkih odrezkov ali neustreznih kosov.",
+          "Podpiranje predvidenega kratkega surovca in izločanje neustreznega kosa imata različna namena. Sama opcija PFAS ne določa nove najmanjše dolžine odrezka. Navedene najmanjše dolžine 23, 30 oziroma 34 mm ostajajo ločeni kontrolni podatki za te ponujene izvedbe."
+        ]
+      },
+      "zh": {
+        "heading": "分別評估送料、支撐與排除不良品",
+        "paragraphs": [
+          "Jern Yao 提供 PFAS 短工件支撐系統及獨立的毛坯送料系統，兩者為分別選配。供貨配備包含第一支移送夾指的強制開啟功能，用於排出短毛坯或不良品。",
+          "支撐製程所需的短毛坯與排除不良品，是不同的功能。僅憑 PFAS 選配，不能推定新的最小切斷長度。這三種報價配置所列的最小長度分別為 23、30 及 34 mm，仍須獨立檢核。"
+        ]
+      }
+    },
+    "motorisches-einrichten": {
+      "pages": [1, 3],
+      "de": {
+        "heading": "Motorische Längenverstellung in der angebotenen JBP-Ausführung",
+        "paragraphs": [
+          "Digitale motorische Verstellungen für KO-Länge, Anschlag und Vorschublänge sind enthalten. Die Vorschublängenverstellung gehört hier zu einem Ratschen-/Klinkenvorschub. Die motorische Längenverstellung und der Antrieb des Drahtvorschubs sind getrennte Funktionen.",
+          "Enthalten sind außerdem eine PKO-Kurve mit dreistufiger Hubumschaltung, eine HMI mit Maschinendrehwinkelanzeige, eine Siemens Safety PLC und ein deutsches Bedienpanel. EWON-Fernüberwachung der PLC bietet Jern Yao als zusätzliche Option an."
+        ]
+      },
+      "en": {
+        "heading": "Motorised length adjustment in the offered JBP configuration",
+        "paragraphs": [
+          "Digital motorised adjustment of KO length, stopper position and feed length is included. Here, feed-length adjustment belongs to a ratchet-and-pawl feeding system. Motorised length adjustment and the wire-feed drive are separate functions.",
+          "The package also includes a PKO cam with three-position stroke adjustment, an HMI displaying the machine running angle, a Siemens Safety PLC and a German-language operating panel. Jern Yao offers EWON remote monitoring of the PLC as an additional option."
+        ]
+      },
+      "it": {
+        "heading": "Regolazione motorizzata delle lunghezze nella configurazione JBP offerta",
+        "paragraphs": [
+          "Sono comprese le regolazioni digitali motorizzate della corsa KO, della posizione dell’arresto e della lunghezza di avanzamento. In questa configurazione la regolazione dell’avanzamento fa parte di un sistema a ruota dentata e nottolino. La regolazione motorizzata della lunghezza e l’azionamento dell’avanzamento del filo sono funzioni separate.",
+          "Sono inoltre compresi una camma PKO con regolazione della corsa su tre posizioni, un’interfaccia HMI con indicazione dell’angolo macchina, un Siemens Safety PLC e un pannello operatore in tedesco. Jern Yao offre il monitoraggio remoto del PLC tramite EWON come opzione aggiuntiva."
+        ]
+      },
+      "sl": {
+        "heading": "Motorno nastavljanje dolžin pri ponujeni izvedbi JBP",
+        "paragraphs": [
+          "Vključeno je digitalno motorno nastavljanje hoda KO, položaja omejevalnika in dolžine podajanja. Nastavljanje dolžine podajanja pri tej izvedbi pripada podajalnemu sistemu z ragljo in zaskočko. Motorno nastavljanje dolžine in pogon podajanja žice sta ločeni funkciji.",
+          "Vključeni so tudi odmikač PKO s tremi položaji nastavitve hoda, vmesnik HMI s prikazom kota stroja, Siemens Safety PLC in upravljalna plošča v nemščini. Oddaljeni nadzor PLC prek sistema EWON Jern Yao ponuja kot dodatno opcijo."
+        ]
+      },
+      "zh": {
+        "heading": "報價 JBP 配置的電動長度調整",
+        "paragraphs": [
+          "配備包含 KO 長度、擋料位置及送料長度的數位電動調整。此配置的送料長度調整用於棘輪與棘爪送料機構。電動長度調整與線材送料驅動是兩項不同的功能。",
+          "另包含具有三段行程調整的 PKO 凸輪、顯示機器運轉角度的 HMI、Siemens Safety PLC 及德文操作面板。Jern Yao 另提供 EWON PLC 遠端監控作為選配。"
+        ]
+      }
+    },
+    "transfer-180-grad": {
+      "pages": [1],
+      "de": {
+        "heading": "90-Grad-Zugang und schonende Teileausgabe bei JBP",
+        "paragraphs": [
+          "Jern Yao bietet hier einen pneumatischen Universaltransfer für offene Quer- beziehungsweise Wendetransferführung. Zum enthaltenen Paket gehört außerdem das Anheben und 90-Grad-Schwenken des Transfergehäuses (APT). Dieser Rüstzugang ist von der Werkstückwendung und von anderen, um 180 Grad ausschwenkbaren Ausführungen zu unterscheiden.",
+          "Als Option bietet Jern Yao einen siebten Transferfinger mit SP-Förderer zur Vermeidung von Schlagstellen an. Der zusätzliche Finger dient der schonenden Teileausgabe und erhöht die Zahl der sechs Umformstationen nicht. Ein bereits enthaltener Produktförderer ersetzt diese zusätzliche Entnahmelösung nicht."
+        ]
+      },
+      "en": {
+        "heading": "90-degree access and gentle part discharge on JBP machines",
+        "paragraphs": [
+          "Here, Jern Yao offers a pneumatic universal transfer for open cross-transfer or rotated transfer. The included package also provides lifting and 90-degree turning of the transfer housing (APT). This setup access must be distinguished from workpiece rotation and from other housing arrangements that swing out through 180 degrees.",
+          "As an option, Jern Yao offers a seventh transfer finger with an SP conveyor to prevent impact marks. This additional finger serves gentle part discharge and does not increase the six forming stations. The product conveyor already included in the package does not replace this additional take-out arrangement."
+        ]
+      },
+      "it": {
+        "heading": "Accesso a 90 gradi e scarico delicato dei pezzi sulle JBP",
+        "paragraphs": [
+          "Jern Yao offre qui un transfer pneumatico universale per trasferimento trasversale aperto o con rotazione del pezzo. Il pacchetto compreso include inoltre il sollevamento e la rotazione di 90 gradi del corpo transfer (APT). Questo accesso per l’attrezzaggio va distinto dalla rotazione del pezzo e da altre esecuzioni del corpo transfer ribaltabili di 180 gradi.",
+          "Come opzione, Jern Yao offre una settima pinza di trasferimento con trasportatore SP per evitare segni da urto. La pinza aggiuntiva serve allo scarico delicato dei pezzi e non aumenta il numero delle sei stazioni di formatura. Il trasportatore dei prodotti già compreso non sostituisce questa soluzione aggiuntiva di prelievo."
+        ]
+      },
+      "sl": {
+        "heading": "Dostop z zasukom za 90 stopinj in nežno odvajanje kosov pri JBP",
+        "paragraphs": [
+          "Jern Yao tu ponuja pnevmatski univerzalni prenos za odprti prečni prenos ali prenos z obračanjem obdelovanca. Vključeni sklop omogoča tudi dvig in zasuk ohišja prenosnega mehanizma za 90 stopinj (APT). Ta dostop pri pripravi stroja je treba razlikovati od obračanja obdelovanca in drugih izvedb ohišja z odpiranjem za 180 stopinj.",
+          "Kot opcijo Jern Yao ponuja sedmo prijemalno kleščo s transporterjem SP za preprečevanje udarnih sledi. Dodatna klešča je namenjena nežnemu odvzemu kosov in ne poveča števila šestih preoblikovalnih postaj. Že vključeni transporter izdelkov ne nadomešča te dodatne rešitve za odvzem."
+        ]
+      },
+      "zh": {
+        "heading": "JBP 的 90 度開啟空間與成品平穩取出",
+        "paragraphs": [
+          "Jern Yao 在此提供可採開放式橫向移送或翻轉移送的氣動通用移送系統。配備亦包含移送機構外殼的升起與 90 度旋轉功能（APT）。這項換模操作空間功能，應與工件翻轉，以及其他可向外旋轉 180 度的外殼配置分開理解。",
+          "Jern Yao 另提供第七支移送夾指搭配 SP 輸送機，作為防止碰撞痕跡的選配。額外夾指用於平穩取出成品，不會增加原有的六個成形工位。供貨範圍內的成品輸送機，也不等同於這套額外的取出方案。"
+        ]
+      }
+    },
+    "getrennte-oelkreislaeufe": {
+      "pages": [1, 3],
+      "de": {
+        "heading": "Getrennte Tanks können dieselbe Ölsorte verwenden",
+        "paragraphs": [
+          "Das Paket enthält einen Schmieröltank und einen Kühlöltank; für diese Ausführungen ist ausdrücklich eine gemeinsame Ölsorte vorgesehen. Die Trennung der Aufgaben und Kreisläufe setzt daher nicht automatisch unterschiedliche Ölsorten voraus.",
+          "Eine Ölzentrifuge CM-10B und eine Öltemperaturüberwachung sind ebenfalls enthalten. Für die Ölnebelabsaugung ist eine Öffnung in der Einhausung vorbereitet. Diese Vorbereitung bezeichnet den Anschluss und schließt noch kein Absauggerät ein."
+        ]
+      },
+      "en": {
+        "heading": "Separate tanks can use the same oil grade",
+        "paragraphs": [
+          "The package includes a lubricating-oil tank and a cooling-oil tank; one common oil grade is explicitly specified for these configurations. Separating the functions and circuits therefore does not automatically require different oil grades.",
+          "A CM-10B centrifugal oil cleaner and oil-temperature monitoring are also included. An opening in the enclosure is reserved for oil-mist extraction. This provision identifies the connection and does not include an extraction unit."
+        ]
+      },
+      "it": {
+        "heading": "Serbatoi separati possono utilizzare lo stesso tipo di olio",
+        "paragraphs": [
+          "Il pacchetto comprende un serbatoio per l’olio lubrificante e uno per l’olio di raffreddamento; per queste configurazioni è espressamente previsto un unico tipo di olio. La separazione delle funzioni e dei circuiti non richiede quindi automaticamente oli di tipo diverso.",
+          "Sono compresi anche un depuratore centrifugo dell’olio CM-10B e il monitoraggio della temperatura dell’olio. Nella carenatura è predisposta un’apertura per l’aspirazione della nebbia d’olio. La predisposizione riguarda il collegamento e non include un’unità aspirante."
+        ]
+      },
+      "sl": {
+        "heading": "Ločena rezervoarja lahko uporabljata isto vrsto olja",
+        "paragraphs": [
+          "Sklop vključuje rezervoar za mazalno olje in rezervoar za hladilno olje; za te izvedbe je izrecno predvidena ena skupna vrsta olja. Ločitev nalog in tokokrogov zato ne zahteva samodejno različnih vrst olja.",
+          "Vključena sta tudi centrifugalni čistilnik olja CM-10B in nadzor temperature olja. Na ohišju je pripravljena odprtina za odsesavanje oljne megle. Ta priprava pomeni priključno mesto in še ne vključuje odsesovalne naprave."
+        ]
+      },
+      "zh": {
+        "heading": "分開的油箱也可以使用同一種油品",
+        "paragraphs": [
+          "配備包含潤滑油箱及冷卻油箱，且明確指定這些配置使用同一種油品。因此，分開油路與功能並不表示必須採用不同油品。",
+          "另包含 CM-10B 離心式油液清淨機及油溫監控。機罩預留油霧抽排開口；這是接口準備，並不包含油霧抽排設備。"
+        ]
+      }
+    },
+    "abscheren-abschnittqualitaet": {
+      "pages": [1, 3],
+      "de": {
+        "heading": "Abschermesser, Ausschleusung und späterer Beschnitt",
+        "paragraphs": [
+          "Jern Yao bietet hier ein Buchsen-Abschermesser sowie Schnellwechsel für Messer und Abschneidbuchsenhalter. Der erste Transferfinger besitzt eine Zwangsöffnung zum Abwerfen kurzer Abschnitte oder fehlerhafter Teile.",
+          "Der spätere Beschnitt ist als eigene Operation in der letzten Station vorgesehen; eine schnell wechselbare Beschnittkurve gehört zum Paket. Die Qualität des ursprünglichen Drahtabschnitts und der Beschnitt einer bereits umgeformten Zwischengeometrie werden deshalb im Fertigungsweg getrennt beurteilt."
+        ]
+      },
+      "en": {
+        "heading": "Cut-off knife, rejection and subsequent trimming",
+        "paragraphs": [
+          "Here, Jern Yao offers a bush-type cut-off knife and quick change for the knife and cut-off quill holder. The first transfer finger has forced opening to drop short blanks or defective parts.",
+          "Subsequent trimming is assigned to the final station as a separate operation; a quick-change trimming cam is included. The quality of the original wire blank and trimming of an already formed intermediate shape are therefore assessed separately in the process route."
+        ]
+      },
+      "it": {
+        "heading": "Coltello di taglio, scarico degli scarti e tranciatura successiva",
+        "paragraphs": [
+          "Jern Yao offre qui un coltello di taglio a boccola e il cambio rapido del coltello e del portaboccola di taglio. La prima pinza di trasferimento dispone di apertura forzata per scaricare spezzoni corti o pezzi difettosi.",
+          "La tranciatura successiva è prevista come operazione separata nell’ultima stazione; il pacchetto comprende una camma di tranciatura a cambio rapido. La qualità dello spezzone iniziale di filo e la tranciatura di una geometria intermedia già formata vengono quindi valutate separatamente nel ciclo produttivo."
+        ]
+      },
+      "sl": {
+        "heading": "Odrezni nož, izločanje in poznejše obrezovanje",
+        "paragraphs": [
+          "Jern Yao tu ponuja pušni odrezni nož ter hitro menjavo noža in držala odrezne puše. Prva prijemalna klešča ima prisilno odpiranje za izmet kratkih odrezkov ali neustreznih kosov.",
+          "Poznejše obrezovanje je predvideno kot ločena operacija na zadnji postaji; sklop vključuje hitro zamenljiv odmikač za obrezovanje. Kakovost začetnega odrezka žice in obrezovanje že preoblikovane vmesne geometrije se zato v proizvodnem postopku ocenjujeta ločeno."
+        ]
+      },
+      "zh": {
+        "heading": "切斷刀、排除不良品與後續修邊",
+        "paragraphs": [
+          "Jern Yao 在此提供套筒式切斷刀，以及切刀與切斷套筒座的快速更換功能。第一支移送夾指具備強制開啟功能，用於排出短毛坯或不良品。",
+          "後續修邊是安排在最後工位的獨立作業，配備包含可快速更換的修邊凸輪。因此，在製程規劃中，原始線材毛坯的切斷品質與已成形中間工件的修邊，應分別評估。"
+        ]
+      }
+    },
+    "stadien-werkzeug-simulation": {
+      "pages": [1, 2, 3],
+      "de": {
+        "heading": "Die angebotene Ausführung gehört zum Stadienkonzept",
+        "paragraphs": [
+          "Der Beschnitt ist bei diesen Ausführungen in der letzten Station vorgesehen. Wird er für das Bauteil benötigt, gehört diese Stationsbelegung bereits in die Vorstudie. Kurzteilunterstützung, Abschnittzuführung und die zusätzliche Fertigteilentnahme sind getrennt angebotene Optionen, die zur jeweiligen Übergabefolge passen müssen.",
+          "Für die Auslegung zählt außerdem der datierte Ausführungsstand. Die mechanische Höchsthubzahl ist laut technischer Anlage keine zugesicherte Produktionsleistung. Die Planungsausbringung wird deshalb für Bauteil, Länge, Werkstoff und Prozess gesondert beurteilt."
+        ]
+      },
+      "en": {
+        "heading": "The offered configuration belongs in the stage concept",
+        "paragraphs": [
+          "For these configurations, trimming is assigned to the final station. If the component requires trimming, that station allocation belongs in the preliminary study. Short-part support, blank feeding and additional finished-part take-out are separately offered options that must suit the transfer sequence.",
+          "Sizing also depends on the dated configuration. According to the technical appendix, the maximum mechanical stroke rate is not a guaranteed production rate. Planning output is therefore assessed separately for the component, length, material and process."
+        ]
+      },
+      "it": {
+        "heading": "La configurazione offerta fa parte del progetto delle fasi",
+        "paragraphs": [
+          "Per queste configurazioni la tranciatura è prevista nell’ultima stazione. Se il componente la richiede, tale assegnazione va inserita già nello studio preliminare. Il supporto dei pezzi corti, l’alimentazione degli spezzoni e il prelievo aggiuntivo dei pezzi finiti sono opzioni offerte separatamente e devono essere compatibili con la sequenza di trasferimento.",
+          "Nel dimensionamento conta anche la revisione datata della configurazione. Secondo l’allegato tecnico, la cadenza meccanica massima non costituisce una produzione garantita. La produzione prevista va quindi valutata separatamente in base al componente, alla lunghezza, al materiale e al processo."
+        ]
+      },
+      "sl": {
+        "heading": "Ponujena izvedba je del zasnove preoblikovalnih stopenj",
+        "paragraphs": [
+          "Pri teh izvedbah je obrezovanje predvideno na zadnji postaji. Če ga izdelek potrebuje, mora biti ta postaja zanj predvidena že v predhodni študiji. Podpora kratkih obdelovancev, podajanje odrezkov in dodatni odvzem končnih izdelkov so ločeno ponujene opcije, ki morajo ustrezati zaporedju prenosa.",
+          "Pri dimenzioniranju je pomembna tudi datirana izvedba stroja. Po tehnični prilogi največje mehansko število gibov ne pomeni zagotovljene proizvodne zmogljivosti. Načrtovano proizvodnjo zato ocenjujemo posebej glede na izdelek, dolžino, material in postopek."
+        ]
+      },
+      "zh": {
+        "heading": "將報價配置納入工序規劃",
+        "paragraphs": [
+          "這些配置將修邊安排在最後一個工位。若工件需要修邊，初步研究就應預留該工位。短工件支撐、毛坯送料及額外的成品取出功能，均為分別提供的選配，必須符合實際移送順序。",
+          "選型也須依據有日期的配置版本。技術附件明確指出，最高機械衝程頻率並非保證的生產產量。因此，規劃產量應依工件、長度、材料與製程另外評估。"
+        ]
+      }
+    }
+  }
+}

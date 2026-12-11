@@ -15,6 +15,10 @@ Der Cloudflare-Dienst gibt Preise ausschließlich nach geprüfter serverseitiger
 
 Die öffentliche Zeichnungsanfrage verwendet `zh-Hant` und lokale, sprachabhängige Katalog-PDFs. Diese Anpassungen liegen im internen Exportgenerator (`quelle/integration_locale.py` und `quelle/integration-zh-hant.json`), damit ein neuer Export sie erhält. Die Sprach- und Linkwechsel sowie der frühe Sprachstart werden hier mit `node --test test/*.test.cjs` geprüft.
 
+## Technische Fachartikel
+
+Die modellbezogenen Ergänzungen aus dem Herstellerangebot vom 10.12.2026 liegen ohne kaufmännische Angaben in `website/technical-offer-additions.json`. `python -X utf8 website/technical_offer_additions.py` ergänzt sieben bestehende Themen in allen fünf Sprachen samt genauen Quellenangaben. Der Schritt läuft auch bei `website/enrich.py`, einschließlich `--modules-only`, und muss nach einem externen Neubau der Fachartikel erneut ausgeführt werden. Er ist idempotent; Originalangebot, Kundenangaben und Preise gehören nicht in dieses Repository. Die drei zusätzlich beschlossenen Beitragsthemen bleiben bis zur gesonderten Artikelproduktion in der Redaktionsplanung auf Google Drive.
+
 ## Öffentliche Inhalte und Impressum
 
 `python -X utf8 website/enrich.py` aktualisiert die statischen Impressen, die gemeinsame Sprach-/Ankerbehandlung, strukturierte Suchmaschinendaten, Broschürenlinks und Sitemap. `website/legal.json` enthält die fünf geprüften Sprachfassungen. Der Websitebetreiber ist Hans Möhling, c/o Burja d.o.o., Slovenceva Ulica 15, 1000 Ljubljana, Slowenien (vom Betreiber am 06.12.2026 bestätigt). Hersteller und Websitebetreiber sind getrennt ausgewiesen. Diese Daten werden nicht als Garantie für eine bestimmte Suchmaschinenanzeige verstanden.

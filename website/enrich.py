@@ -191,11 +191,13 @@ def update_sitemap():
     ET.indent(tree, space='  '); tree.write(path, encoding='utf-8', xml_declaration=True)
 
 if __name__ == '__main__':
+    from technical_offer_additions import enrich_articles
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--modules-only', action='store_true')
     args = parser.parse_args()
     version = build_legal_script()
     enrich_modules(version)
+    enrich_articles()
     if not args.modules_only:
         enrich_homes(version)
         update_sitemap()
