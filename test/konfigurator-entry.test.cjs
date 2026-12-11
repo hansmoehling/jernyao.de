@@ -45,7 +45,9 @@ test('drawing dialogue, calculation and the qualitative concept stay distinct in
   const drawing=fs.readFileSync(path.join(__dirname,'../docs/auslegung/index.html'),'utf8');
   const note=source=>source.match(/<div id="calculation-method-note">([\s\S]*?)<\/div>/)[1];
   assert.equal(note(html),note(drawing));
-  assert.match(note(html),/80 Jahre Umformwissen/);
+  assert.match(drawing,/Ihre Zeichnungsanfrage bearbeite ich, Hans Möhling, vertraulich und persönlich\. Für die technische Auslegung steht Ihnen mein Expertenkonfigurator dabei zur Verfügung\./);
+  assert.doesNotMatch(note(html),/<strong>|80 Jahre/);
+  assert.match(note(html),/Den Bedarf gleiche ich mit den Maschinendaten von Jern Yao ab\./);
   assert.match(note(html),/Berechnung und Maschinenprüfung erfolgen ohne KI/);
   const button=html.match(/<button[^>]+id="geometry-analyse"[^>]*>([^<]+)<\/button>/);
   assert.match(button[0],/aria-describedby="geometry-concept-help"/);
