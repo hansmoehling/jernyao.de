@@ -35,12 +35,26 @@ function mounted(search){
   const example=new Element(),events={};let language=new URLSearchParams(search).get('lang')||'de',intentController;
   const win={location:{search},JY_SHOW_PRICES:false,JYMachinePlausibility:P,JYI18N:I,JYLocale:{get language(){return language;},t:s=>I.t(s,language),apply(){}},addEventListener:(name,fn)=>events[name]=fn,
     JYMachineIntent:{mount(_win,controller){intentController=controller;return {manualChange(){},leave(){},reset(){}};}},
-    document:{getElementById:id=>ids[id],createElement:()=>new Element(),querySelector:()=>example,querySelectorAll:()=>tabs}};
+    document:{getElementById:id=>ids[id],createElement:()=>new Element(),querySelector:()=>example,querySelectorAll:s=>s==='[data-configurator-mode]'?tabs:[]}};
   D.mount(win);
   return{ids,form,stations,tabs,changeLanguage(value){language=value;events['jy-languagechange']();},showAll(){ids['direct-show-all'].listeners.click();},reset(){form.listeners.reset({preventDefault(){}});},applyAnalysis(filters){assert(intentController,'AI/direct controller bridge is mounted');intentController.replace(filters);},models(){return[...ids['direct-results'].innerHTML.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m=>m[1]);}};
 }
 
 const quietPrompt='Wählen Sie Suchkriterien, um passende Maschinen anzuzeigen.';
+test('public configurator header links address separate machine, part and drawing workflows',()=>{
+  const nav=html.match(/<div class="wrap mast">([\s\S]*?)<\/nav>/)[1];
+  assert.deepEqual([...nav.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]),
+    ['https://jernyao.de/','#maschinen','#teil','/#auslegung','#anfrage','https://jernyao.de/']);
+  assert.equal((nav.match(/data-site-link/g)||[]).length,2);
+  for(const id of ['maschinen','teil','anfrage','machine-inquiry','inquiry-requirement','part-matches']){
+    assert.equal(html.split('id="'+id+'"').length,2,id);
+  }
+  for(const lang of ['it','sl','en','zh']){
+    for(const label of ['Bauteil','Zeichnungsanfrage','Maschinenanfrage']){
+      assert.notEqual(I.t(label,lang),label);
+    }
+  }
+});
 function assertQuiet(p,language='de'){
   assert.equal(p.ids['direct-results'].innerHTML,'','No hidden or visible machine cards before a search');
   assert.equal(p.ids['direct-results'].hidden,true);
