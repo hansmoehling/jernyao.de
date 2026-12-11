@@ -7655,6 +7655,9 @@ return {create,payloadFor,applyResponse};
   }
 
   function drucken() {
+    // A queued recalculation would clear the sheet during print preview
+    // in browsers whose print dialog does not block the event loop.
+    clearTimeout(t);
     rechnen();
     if(formteilmodus()?(drawingActive()?!partsFile:!geometryCalculation?.valid):!letzte)return;
     const b = $('blatt');
